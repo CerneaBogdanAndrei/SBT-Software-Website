@@ -86,6 +86,6 @@ test.describe("without JavaScript", () => {
     await expect(page.locator("main a[href^='tel:']").first()).toBeVisible();
     await page.getByText("Nu pornește", { exact: true }).click();
     await expect(page.getByText("Încearcă altă priză")).toBeVisible();
-    await expect(page.getByText("Formularul are nevoie de JavaScript")).toBeVisible();
+    expect(await page.content()).toMatch(/<noscript>.*Formularul are nevoie de JavaScript/s);
   });
 });

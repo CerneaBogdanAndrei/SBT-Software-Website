@@ -29,7 +29,7 @@ export function ContactSection({
     <section
       id={formAnchor}
       aria-labelledby={`${formAnchor}-titlu`}
-      className="border-t-2 border-ink"
+      className="-mt-0.5 border-t-2 border-ink"
     >
       <div className="grid lg:grid-cols-[5fr_7fr]">
         <div className="bg-accent px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">

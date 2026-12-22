@@ -1,0 +1,52 @@
+# Company website
+
+Romanian marketing site with lead forms and a free site check. Next.js App Router, TypeScript, Tailwind, PostgreSQL.
+
+## Commands
+
+- `pnpm db:local`: portable PostgreSQL for development, migrated, on port 5432
+- `pnpm dev`: development server on port 3000
+- `pnpm build` then `pnpm start`: production build and standalone server
+- `pnpm lint`, `pnpm typecheck`, `pnpm format:check`, `pnpm test`
+- `pnpm test:e2e`: needs a build made with `SITE_FIXTURES=1 SITE_ENV=test`
+- `pnpm lighthouse`, `pnpm check:budget`: need a build made without fixtures
+- `pnpm check:launch`: lists missing owner data, fails while any is missing
+- `pnpm db:generate`, `pnpm db:migrate`
+- `pnpm leads:export [file]`, `pnpm leads:retry`, `pnpm leads:cleanup`
+
+Do not run `typecheck` and `build` at the same time: both write `.next/types`.
+
+## Architecture
+
+- `src/config`: brand, company, pricing, services, page registry, navigation. Pages read facts only from here.
+- `src/config/pages.ts`: path, title, description, date and audience of every page. Metadata, sitemap, breadcrumbs, Open Graph images and the action bar use it.
+- `src/app/(site)`: pages. Each one is wrapped in `SitePage`, which adds header, breadcrumbs, footer, action bar and JSON-LD.
+- `src/content`: FAQ and symptom copy as TSX, guides, projects and legal pages as MDX with Zod frontmatter.
+- `src/lib/leads`: validation, saving, notification, export. `submitLead` holds the flow, the route only wires dependencies.
+- `src/lib/site-check`: free site check. Read `docs/THREAT_MODEL_SITE_CHECK.md` first.
+- `src/proxy.ts`: Content Security Policy per page. `scripts/postbuild.ts` hashes the inline scripts of every static page.
+- `src/lib/launch.ts`: launch blockers.
+
+## Non-negotiable rules
+
+1. Never invent facts: clients, testimonials, numbers, prices, certifications, addresses, guarantees. Missing facts go to `docs/TODO_OWNER.md`.
+2. Unknown values are `null` in config. The UI hides the element or shows a sensible fallback.
+3. The brand name lives only in `src/config/brand.ts`. A test fails otherwise. In MDX use `<BrandName />`.
+4. Romanian uses comma-below ș and ț, natural phrasing and "tu". A test rejects cedilla characters.
+5. No code comments unless the owner asks.
+6. No promises about Google positions or AI answers.
+7. Secrets only in environment variables, validated in `src/lib/env.ts`, documented in `.env.example`.
+8. No personal data in logs, URLs or analytics events. `logger` accepts only a fixed set of fields.
+9. Never deploy or touch DNS without explicit approval.
+
+## Conventions
+
+- Server Components by default. `"use client"` only for real interactivity.
+- No inline `style` attributes in pages: the policy blocks them. Use classes.
+- Zod stays out of the first load: client code imports `@/lib/leads/schema` dynamically.
+- Every visitor-supplied URL goes through `requestOnce`. Never `fetch` it directly.
+- Pages must work at 320 px without horizontal scroll, with 44 px touch targets.
+- New page: add it to `pages.ts`, create the route, link it, add it to `e2e/support.ts`.
+- `updatedAt` changes only when the content changes.
+- Fixtures (`SITE_FIXTURES=1`) are fake data for tests. Production refuses to start with them.
+- Conventional Commits.

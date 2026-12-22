@@ -1,0 +1,46 @@
+# Decizii
+
+## Mod de lucru
+
+- Proprietarul a cerut execuția tuturor fazelor fără opriri pentru aprobare. Schițele ghidurilor sunt în `docs/GUIDES_OUTLINES.md`, iar articolele au fost scrise direct.
+- Repo-ul GitHub se numește `SBT-Software-Website`, pentru că GitHub nu acceptă spații.
+
+## Versiuni
+
+- TypeScript 6 și ESLint 9, nu 7 și 10: `typescript-eslint` și `eslint-plugin-react` nu le acceptă încă.
+- pnpm 11, nu 12: versiunea 12 este un binar nativ pe care Windows Smart App Control îl blochează pe calculatorul de dezvoltare.
+- `css-what` și `parse5` sunt forțate la versiunile reparate. `parse5` contează direct, pentru că analizăm HTML de la necunoscuți.
+
+## Arhitectură
+
+- **CSP strict cu pagini statice.** Un nonce ar obliga randarea dinamică. După build calculăm hash-ul fiecărui script inline, iar `proxy.ts` trimite politica potrivită paginii.
+- **Fără `upgrade-insecure-requests`.** Toate resursele sunt de pe același domeniu, iar HSTS acoperă restul.
+- **Meniul mobil folosește `popover`.** Se deschide și se închide fără JavaScript.
+- **MDX compilat la build** cu `@mdx-js/mdx`, ca să validăm frontmatter-ul cu Zod și să putem folosi conținut de test.
+- **Engleza, mai târziu:** paginile românești rămân la rădăcină, engleza vine sub `/en`, cu propriul layout și `hreflang`.
+- **PostgreSQL portabil** (`embedded-postgres`) pentru dezvoltare și e2e, PGlite pentru testele unitare. În CI rulează PostgreSQL în container.
+
+## Formulare
+
+- Honeypot: cererea se salvează ca `spam`, fără email. Dacă un om îl completează din greșeală prin autofill, cererea nu se pierde.
+- Trimiterea prea rapidă (sub 3 secunde) primește un mesaj și poate fi repetată.
+- Limită: 5 cereri în 10 minute pe adresă. Cheia este un HMAC al adresei și al intervalului, șters după expirare.
+- Emailul pleacă după răspuns. Eșecurile se marchează `failed` și se reiau cu `pnpm leads:retry`, de rulat din cron la 5 minute, cel mult 8 încercări.
+- Fără JavaScript formularul nu poate trece de Turnstile. Pagina arată datele de contact, iar un POST clasic duce la `/formular-indisponibil`, ca datele să nu ajungă în URL.
+- Păstrare propusă: 12 luni, apoi anonimizare cu `pnpm leads:cleanup`, zilnic din cron. Așteaptă confirmarea proprietarului.
+
+## SEO
+
+- Roboții AI de căutare și de antrenare sunt permiși, pentru că scopul este vizibilitatea. Se schimbă în `src/config/crawlers.ts`.
+- FAQ-ul nu are marcaj `FAQPage`: nu ne bazăm pe rezultate îmbogățite.
+- `llms.txt` nu a fost adăugat.
+- Pagina `/proiecte` răspunde 404 și lipsește din meniu și sitemap până există primul proiect.
+
+## Juridic, verificat la 22 decembrie 2026
+
+- Platforma europeană SOL/ODR a fost închisă la 20 iulie 2025 prin [Regulamentul (UE) 2024/3228](https://eur-lex.europa.eu/eli/reg/2024/3228/oj). Linkul nu apare pe site.
+- Pentru SAL, sursele de presă indică platforma `reclamatiisal.anpc.ro` și o pictogramă de 250 x 50 px, după modificarea Ordinului ANPC 449/2022. Textul oficial nu a putut fi citit, deci site-ul are linkuri text către ANPC și SAL, iar pictograma așteaptă verificarea juridică.
+
+## Buget de JavaScript
+
+Primul build de producție: 146–151 KB gzip la prima încărcare. Limita este 160 KB, în `performance-budget.json`, verificată în CI.

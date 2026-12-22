@@ -73,3 +73,7 @@ export function getEnv(): Env {
   });
   return cached;
 }
+
+export function rateLimitSecret(env: Env): string {
+  return env.RATE_LIMIT_SECRET ?? "development-only-rate-limit-secret";
+}

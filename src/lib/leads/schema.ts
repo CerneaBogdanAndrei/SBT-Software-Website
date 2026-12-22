@@ -2,6 +2,8 @@ import { z } from "zod";
 import { serviceIds } from "@/config/services";
 import { normalizeRomanianPhone } from "./phone";
 
+z.config({ jitless: true });
+
 const singleLine = (value: string) => !/[\r\n\u0000]/.test(value);
 
 const optionalLine = (max: number) =>

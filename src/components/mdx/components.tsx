@@ -102,7 +102,7 @@ function TableFrame(props: ComponentProps<"table">) {
       className="overflow-x-auto border-2 border-ink"
     >
       <table
-        className="w-full min-w-[34rem] border-collapse text-left text-base [&_td]:border-t [&_td]:border-grey-200 [&_td]:p-3 [&_td]:align-top [&_th]:bg-ink [&_th]:p-3 [&_th]:text-paper"
+        className="w-full border-collapse text-left text-base [&_td]:border-t [&_td]:border-grey-200 [&_td]:p-2.5 [&_td]:align-top sm:[&_td]:p-3 [&_th]:bg-ink [&_th]:p-3 [&_th]:text-paper"
         {...props}
       />
     </div>

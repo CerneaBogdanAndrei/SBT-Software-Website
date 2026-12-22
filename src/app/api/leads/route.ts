@@ -1,7 +1,7 @@
 import { after, NextResponse } from "next/server";
 import { siteUrl } from "@/config/brand";
 import { getDatabase } from "@/db/client";
-import { getEnv } from "@/lib/env";
+import { getEnv, rateLimitSecret } from "@/lib/env";
 import { notifyAboutLead } from "@/lib/leads/notify";
 import { submitLead } from "@/lib/leads/submit";
 import { errorCode, logger } from "@/lib/logger";
@@ -16,7 +16,6 @@ import {
 import { verifyTurnstile } from "@/lib/security/turnstile";
 
 const maxBodyBytes = 32 * 1024;
-const developmentSecret = "development-only-rate-limit-secret";
 
 function reply(status: number, body: Record<string, unknown>) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -35,8 +34,7 @@ export async function POST(request: Request) {
     const address = clientAddress(request.headers, env.TRUSTED_PROXY_HOPS);
     const result = await submitLead(payload, {
       db,
-      allowRequest: () =>
-        consumeRateLimit(db, leadRule, address, env.RATE_LIMIT_SECRET ?? developmentSecret),
+      allowRequest: () => consumeRateLimit(db, leadRule, address, rateLimitSecret(env)),
       verifyChallenge: (token) => verifyTurnstile(env, token),
     });
     if (result.kind === "invalid") return reply(422, { code: "invalid", errors: result.errors });

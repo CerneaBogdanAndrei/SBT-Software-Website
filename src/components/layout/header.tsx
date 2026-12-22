@@ -42,7 +42,7 @@ export function Header({ current }: { current: PageId | null }) {
             popoverTarget={menuId}
             className="inline-flex min-h-12 items-center gap-2 border-2 border-ink px-3.5 font-bold transition-colors duration-150 hover:bg-ink hover:text-paper lg:hidden"
           >
-            <Icon name="menu" />
+            <Icon name="menu" className="size-5 max-[22rem]:hidden" />
             Meniu
           </button>
         </div>
