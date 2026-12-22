@@ -1,11 +1,12 @@
 import { formatMoney, missingPriceLabel, type Money, type PricePackage } from "@/config/pricing";
+import { offerHref } from "@/lib/quote-link";
 import { Icon } from "./icon";
 
 export function StartingPrice({ money }: { money: Money | null }) {
   return money ? <>de la {formatMoney(money)}</> : <>{missingPriceLabel}</>;
 }
 
-export function PriceTable({ packages, formHref }: { packages: PricePackage[]; formHref: string }) {
+export function PriceTable({ packages }: { packages: PricePackage[] }) {
   return (
     <ul className="grid border-2 border-ink lg:grid-cols-3">
       {packages.map((item, index) => (
@@ -24,7 +25,7 @@ export function PriceTable({ packages, formHref }: { packages: PricePackage[]; f
             ))}
           </ul>
           <a
-            href={formHref}
+            href={offerHref(item.offerItem)}
             className="group mt-auto flex min-h-14 items-center justify-between gap-3 border-t-2 border-ink pt-4 font-bold"
           >
             <span>

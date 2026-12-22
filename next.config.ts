@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   reactStrictMode: true,
+  env: { SITE_FIXTURES: process.env.SITE_FIXTURES ?? "" },
   trailingSlash: false,
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },

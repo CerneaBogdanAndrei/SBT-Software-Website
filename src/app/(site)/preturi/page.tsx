@@ -127,7 +127,7 @@ export default function PricingPage() {
             Pachete pentru site-uri
           </h2>
           <div className="bg-paper">
-            <PriceTable packages={pricing.websitePackages} formHref={quoteHref("site")} />
+            <PriceTable packages={pricing.websitePackages} />
           </div>
         </div>
       </section>

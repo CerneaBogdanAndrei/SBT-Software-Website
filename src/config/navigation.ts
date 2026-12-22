@@ -15,6 +15,9 @@ export const footerNavigation: ReadonlyArray<{ heading: string; pages: PageId[] 
     pages: ["site", "software", "gestiune", "seo", "verificare-site"],
   },
   { heading: "Calculatoare", pages: ["service", "montaj", "termeni-service"] },
-  { heading: "Informații", pages: ["preturi", "proiecte", "ghiduri", "despre", "contact"] },
+  {
+    heading: "Informații",
+    pages: ["oferta", "preturi", "proiecte", "ghiduri", "despre", "contact"],
+  },
   { heading: "Legal", pages: ["confidentialitate", "cookies", "termeni"] },
 ];

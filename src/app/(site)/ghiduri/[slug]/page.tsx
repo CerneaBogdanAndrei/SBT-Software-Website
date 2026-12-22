@@ -29,6 +29,7 @@ const servicePages: Record<ServiceId, PageId> = {
   seo: "seo",
   service: "service",
   montaj: "montaj",
+  pachet: "oferta",
   altceva: "contact",
 };
 

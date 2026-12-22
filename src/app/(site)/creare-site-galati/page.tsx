@@ -105,7 +105,7 @@ export default function WebsitesPage() {
           Prețul depinde de numărul de pagini și de cât material ai deja. Îl primești în scris și nu
           se schimbă pe parcurs, dacă nu ceri lucruri noi.
         </p>
-        <PriceTable packages={pricing.websitePackages} formHref={quoteHref("site")} />
+        <PriceTable packages={pricing.websitePackages} />
       </section>
 
       <Steps

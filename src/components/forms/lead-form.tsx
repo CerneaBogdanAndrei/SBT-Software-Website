@@ -20,6 +20,7 @@ type LeadFormProps = {
   messageLabel?: string;
   messageHint?: string;
   submitLabel?: string;
+  prefill?: { message: string; onMessageChange: (message: string) => void };
 };
 
 type Status = "idle" | "sending" | "sent";
@@ -57,6 +58,7 @@ export function LeadForm({
   messageLabel = "Ce ai nevoie?",
   messageHint = "Câteva propoziții sunt de ajuns.",
   submitLabel = "Trimite cererea",
+  prefill,
 }: LeadFormProps) {
   const prefix = useId();
   const resultRef = useRef<HTMLHeadingElement>(null);
@@ -223,28 +225,32 @@ export function LeadForm({
           error={errors.phone}
         />
       </div>
-      <Select
-        id={idFor("service")}
-        name="service"
-        label="Serviciu"
-        required
-        defaultValue={service ?? ""}
-        error={errors.service}
-        onChange={(event) => {
-          if (isServiceId(event.target.value)) {
-            track("service_select", { page, service: event.target.value });
-          }
-        }}
-      >
-        <option value="" disabled>
-          Alege serviciul
-        </option>
-        {serviceIds.map((id) => (
-          <option key={id} value={id}>
-            {services[id].label}
+      {prefill ? (
+        <input type="hidden" name="service" value={service ?? "altceva"} />
+      ) : (
+        <Select
+          id={idFor("service")}
+          name="service"
+          label="Serviciu"
+          required
+          defaultValue={service ?? ""}
+          error={errors.service}
+          onChange={(event) => {
+            if (isServiceId(event.target.value)) {
+              track("service_select", { page, service: event.target.value });
+            }
+          }}
+        >
+          <option value="" disabled>
+            Alege serviciul
           </option>
-        ))}
-      </Select>
+          {serviceIds.map((id) => (
+            <option key={id} value={id}>
+              {services[id].label}
+            </option>
+          ))}
+        </Select>
+      )}
       <Textarea
         id={idFor("message")}
         name="message"
@@ -253,6 +259,9 @@ export function LeadForm({
         required
         maxLength={4000}
         error={errors.message}
+        rows={prefill ? 9 : 5}
+        value={prefill?.message}
+        onChange={prefill ? (event) => prefill.onMessageChange(event.target.value) : undefined}
       />
       <div className="grid gap-5 sm:grid-cols-2">
         <Input

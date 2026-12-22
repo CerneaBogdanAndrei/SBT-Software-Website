@@ -14,6 +14,7 @@ export type PageId =
   | "termeni-service"
   | "gestiune"
   | "montaj"
+  | "oferta"
   | "preturi"
   | "proiecte"
   | "ghiduri"
@@ -186,6 +187,18 @@ export const pages: Record<PageId, PageConfig> = {
     updatedAt: "2026-12-22",
     audience: "consumer",
     service: "montaj",
+    parent: "home",
+  },
+  oferta: {
+    path: "/cere-oferta",
+    name: "Cere ofertă",
+    title: "Cere ofertă: alege produsele și serviciile",
+    description:
+      "Alege site, program de gestiune, aplicație la comandă, SEO sau service pentru calculator și trimite cererea. Primești oferta în scris, fără obligații.",
+    ogTitle: "Alege ce ai nevoie și cere oferta",
+    updatedAt: "2026-12-22",
+    audience: "general",
+    service: null,
     parent: "home",
   },
   preturi: {

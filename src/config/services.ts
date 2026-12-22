@@ -7,6 +7,7 @@ export const serviceIds = [
   "seo",
   "service",
   "montaj",
+  "pachet",
   "altceva",
 ] as const;
 
@@ -19,6 +20,7 @@ export const services: Record<ServiceId, { label: string; audience: Audience }> 
   seo: { label: "SEO și vizibilitate în căutări", audience: "business" },
   service: { label: "Service calculatoare", audience: "consumer" },
   montaj: { label: "Montaj calculator", audience: "consumer" },
+  pachet: { label: "Mai multe servicii", audience: "general" },
   altceva: { label: "Altceva", audience: "general" },
 };
 

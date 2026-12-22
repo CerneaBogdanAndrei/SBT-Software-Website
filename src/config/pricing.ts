@@ -5,6 +5,7 @@ export type Money = { amount: number; currency: "RON" | "EUR"; vatIncluded: bool
 export type PricePackage = {
   id: string;
   name: string;
+  offerItem: string;
   suitedFor: string;
   includes: string[];
   startingPrice: Money | null;
@@ -29,6 +30,7 @@ const ownerPricing: Pricing = {
     {
       id: "prezentare",
       name: "Site de prezentare",
+      offerItem: "site-prezentare",
       suitedFor: "Firme care vor să fie găsite și sunate",
       includes: ["Până la 5 pagini", "Formular, telefon și hartă", "Profil Google al firmei"],
       startingPrice: null,
@@ -37,6 +39,7 @@ const ownerPricing: Pricing = {
     {
       id: "servicii",
       name: "Site cu pagini de servicii",
+      offerItem: "site-servicii",
       suitedFor: "Firme cu mai multe servicii sau puncte de lucru",
       includes: [
         "Câte o pagină pentru fiecare serviciu",
@@ -49,6 +52,7 @@ const ownerPricing: Pricing = {
     {
       id: "intretinere",
       name: "Întreținere",
+      offerItem: "intretinere",
       suitedFor: "Site-uri deja publicate",
       includes: [
         "Copii de siguranță și actualizări",

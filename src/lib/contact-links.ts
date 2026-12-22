@@ -2,8 +2,9 @@ export function telHref(e164: string): string {
   return `tel:${e164}`;
 }
 
-export function whatsappHref(e164: string): string {
-  return `https://wa.me/${e164.replace(/\D/g, "")}`;
+export function whatsappHref(e164: string, message = ""): string {
+  const address = `https://wa.me/${e164.replace(/\D/g, "")}`;
+  return message ? `${address}?text=${encodeURIComponent(message)}` : address;
 }
 
 export function formatPhone(e164: string): string {
