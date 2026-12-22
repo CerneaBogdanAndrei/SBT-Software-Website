@@ -17,16 +17,16 @@ export function SearchComparison() {
         <figcaption className="mb-3 flex items-center justify-between gap-3 text-sm font-semibold">
           După <ExampleTag />
         </figcaption>
-        <p className="text-sm text-grey-700">numele-firmei-tale.ro › revizii</p>
+        <p className="text-sm text-grey-700">numele-firmei-tale.ro › laptopuri</p>
         <p className="mt-1 font-display text-2xl leading-tight font-semibold text-brand">
-          Service auto în Galați: revizii, frâne, diagnoză
+          Magazin IT în Galați: laptopuri și accesorii
         </p>
         <p className="mt-2">
-          Vezi ce verificăm la revizie, programul și adresa. Te programezi online sau la telefon.
+          Vezi ce avem în stoc, programul și adresa. Comanzi online sau la telefon.
         </p>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 border-t border-grey-200 pt-3 font-semibold text-brand">
           <li>Program</li>
-          <li>Programare</li>
+          <li>Produse</li>
           <li>Cum ajungi</li>
         </ul>
       </figure>

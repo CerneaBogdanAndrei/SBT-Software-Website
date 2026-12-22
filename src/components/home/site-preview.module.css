@@ -77,9 +77,9 @@
 }
 
 .site {
-  --site-accent: #ff8a3d;
-  --site-on-accent: #1c2733;
-  --site-ground: #1c2733;
+  --site-accent: #8cc8ff;
+  --site-on-accent: #17375c;
+  --site-ground: #17375c;
   --site-text: #fff;
   display: flex;
   flex-direction: column;
@@ -177,7 +177,7 @@
   fill: var(--site-accent);
 }
 
-.auto,
+.tech,
 .salon,
 .dentist,
 .shop {
@@ -185,28 +185,28 @@
   min-height: 0;
 }
 
-.auto > *,
+.tech > *,
 .salon > *,
 .dentist > *,
 .shop > * {
   animation: settle 420ms var(--ease-sign) both;
 }
 
-.auto > :nth-child(2),
+.tech > :nth-child(2),
 .salon > :nth-child(2),
 .dentist > :nth-child(2),
 .shop > :nth-child(2) {
   animation-delay: 90ms;
 }
 
-.auto > :nth-child(3),
+.tech > :nth-child(3),
 .salon > :nth-child(3),
 .dentist > :nth-child(3),
 .shop > :nth-child(3) {
   animation-delay: 180ms;
 }
 
-.auto {
+.tech {
   display: grid;
   grid-template-columns: 1fr 1.15fr;
   grid-template-rows: 1fr auto;
@@ -215,57 +215,57 @@
   padding-left: 1.6em;
 }
 
-.car {
-  width: 56%;
+.laptop {
+  width: 62%;
 }
 
-.phone .car {
-  width: 94%;
+.phone .laptop {
+  width: 66%;
 }
 
-.booking {
+.options {
   grid-column: 1 / -1;
   align-self: end;
   margin-left: -1.6em;
   padding: 1.3em 1.6em 1.9em;
   background: #fff;
-  color: #1c2733;
+  color: #17375c;
   font-weight: 600;
 }
 
-.slots {
+.choices {
   display: flex;
   gap: 0.6em;
   margin-top: 0.6em;
 }
 
-.slots span {
+.choices span {
   padding: 0.5em 1em;
   border-radius: 0.4em;
-  background: #e8edf2;
+  background: #e6eef7;
 }
 
-.slots span:nth-child(2) {
+.choices span:nth-child(2) {
   background: var(--site-accent);
 }
 
-.phone .auto {
+.phone .tech {
   grid-template-columns: 1fr;
   grid-template-rows: auto 1fr auto;
   padding: 0.6em 0 0 1.1em;
 }
 
-.phone .booking {
+.phone .options {
   margin-left: -1.1em;
   padding: 1em 1.1em 1.4em;
 }
 
-.phone .slots {
+.phone .choices {
   flex-direction: column;
   gap: 0.35em;
 }
 
-.phone .slots span {
+.phone .choices span {
   padding: 0.35em 0.7em;
 }
 
@@ -485,20 +485,20 @@
     font-size: 2.1em;
   }
 
-  .browser .auto {
+  .browser .tech {
     grid-template-columns: 1.1fr 1fr;
     align-items: start;
   }
 
-  .browser .car {
+  .browser .laptop {
     width: 90%;
   }
 
-  .browser .booking {
+  .browser .options {
     padding-bottom: 3.4em;
   }
 
-  .browser .slots span:nth-child(3),
+  .browser .choices span:nth-child(3),
   .browser .products li:nth-child(n + 3) {
     display: none;
   }

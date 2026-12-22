@@ -3,7 +3,7 @@ import { Keep } from "@/components/ui/keep-hyphens";
 import { DemoWindow } from "./window";
 
 const included = [
-  "Pagini pentru fiecare serviciu",
+  "Pagini pentru fiecare categorie",
   "Domeniu pe numele firmei tale",
   "Formular și buton de apel",
 ];
@@ -18,7 +18,7 @@ export function QuoteDocument() {
   return (
     <DemoWindow title="Oferta ta" label="Exemplu de ofertă scrisă">
       <div className="p-5 sm:p-8">
-        <p className="display-3">Site pentru service auto</p>
+        <p className="display-3">Site pentru magazin IT</p>
         <ul className="mt-4 space-y-2">
           {included.map((line) => (
             <li key={line} className="flex items-baseline justify-between gap-4">

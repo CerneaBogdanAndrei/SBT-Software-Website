@@ -59,6 +59,7 @@ Direction "Live preview". It must read as a software company. Reasons are in `do
 - Colors come only from the tokens in `globals.css`: mint ground, green dominant, pine text, white surfaces. Pink only as a small mark or behind pine text.
 - Fonts: Gabarito for headlines (`display-1` to `display-3`), Onest for text.
 - Explain services with working interface pieces from `src/components/demo`, always marked "Exemplu".
+- Examples come from tech, shops, salons or offices. Never cars or car repair: visitors read "service" as car service.
 - Each home section has its own composition. No repeated card grids, no small caps labels, no arrows after links.
 - Never yellow with black, Archivo, expanded heavy type, thick black rules, hazard, steel or port references. A test fails otherwise.
 - Motion is CSS only: one entrance on the hero, then only as a response to the visitor.

@@ -102,7 +102,7 @@ export default function StoreAppPage() {
           </p>
         }
         messageLabel="Ce fel de magazin ai?"
-        messageHint="De exemplu: piese auto, cam 2000 de produse, acum folosim Excel."
+        messageHint="De exemplu: electronice, cam 2000 de produse, acum folosim Excel."
         submitLabel="Cere demonstrația"
       />
     </SitePage>

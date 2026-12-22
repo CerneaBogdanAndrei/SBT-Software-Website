@@ -163,7 +163,7 @@ export default function WebsitesPage() {
           </p>
         }
         messageLabel="Cu ce se ocupă firma ta?"
-        messageHint="De exemplu: service auto în Galați, două puncte de lucru, fără site."
+        messageHint="De exemplu: magazin de electronice în Galați, două puncte de lucru, fără site."
       />
     </SitePage>
   );

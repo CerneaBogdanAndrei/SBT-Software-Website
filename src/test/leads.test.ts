@@ -30,7 +30,7 @@ const validPayload = () => ({
   name: "Ștefan Ionescu",
   phone: "0722 123 456",
   service: "site",
-  message: "Vreau un site pentru un atelier auto.",
+  message: "Vreau un site pentru un magazin IT.",
   email: "",
   company: "",
   website: "",

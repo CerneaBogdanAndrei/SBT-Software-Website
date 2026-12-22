@@ -2,32 +2,29 @@ import type { ReactNode } from "react";
 import css from "./site-preview.module.css";
 
 export const trades = [
-  { id: "auto", label: "Service auto" },
+  { id: "tech", label: "Magazin IT" },
   { id: "salon", label: "Salon" },
   { id: "dentist", label: "Cabinet dentar" },
-  { id: "shop", label: "Magazin" },
+  { id: "shop", label: "Magazin online" },
 ] as const;
 
 export type TradeId = (typeof trades)[number]["id"];
 
-const slots = ["09:00", "11:30", "14:00"];
+const memory = ["8 GB", "16 GB", "32 GB"];
 const looks = ["Tuns", "Vopsit", "Coafat"];
 const treatments = ["Consultație", "Detartraj", "Tratament carii", "Albire"];
 const products = ["Cafea", "Detergent", "Șampon", "Biscuiți"];
 const weekdays = ["L", "M", "M", "J", "V"];
 
-function Car() {
+function Laptop() {
   return (
-    <svg viewBox="0 0 220 84" className={css.car} aria-hidden="true">
-      <path
-        d="M8 60V46c0-5 4-9 9-10l33-5 24-20c4-3 8-5 13-5h48c6 0 11 2 15 6l22 20 28 5c7 1 12 7 12 14v9Z"
-        className={css.fillAccent}
-      />
-      <path d="M66 31 83 16c2-2 5-3 8-3h15v18Zm48-18h19c4 0 7 1 10 4l15 14h-44Z" fill="#dce6ef" />
-      <circle cx="54" cy="62" r="18" fill="#0f1822" />
-      <circle cx="166" cy="62" r="18" fill="#0f1822" />
-      <circle cx="54" cy="62" r="8" fill="#dce6ef" />
-      <circle cx="166" cy="62" r="8" fill="#dce6ef" />
+    <svg viewBox="0 0 220 140" className={css.laptop} aria-hidden="true">
+      <rect x="28" y="4" width="164" height="110" rx="10" fill="#dfeaf7" />
+      <rect x="37" y="13" width="146" height="92" rx="4" fill="#0c2036" />
+      <rect x="48" y="24" width="46" height="70" rx="4" className={css.fillAccent} />
+      <path d="M106 30h64M106 44h48M106 58h56" stroke="#dfeaf7" strokeWidth="6" />
+      <rect x="103" y="74" width="40" height="20" rx="4" className={css.fillAccent} />
+      <path d="M6 118h208l-8 14H14Z" fill="#b7cbe2" />
     </svg>
   );
 }
@@ -58,16 +55,16 @@ function Product({ index }: { index: number }) {
   );
 }
 
-function Auto() {
+function Tech() {
   return (
-    <div className={css.auto}>
-      <p className={css.title}>Mașina ta, gata când ai nevoie de ea</p>
-      <Car />
-      <div className={css.booking}>
-        <p>Alege ora pentru revizie</p>
-        <div className={css.slots}>
-          {slots.map((slot) => (
-            <span key={slot}>{slot}</span>
+    <div className={css.tech}>
+      <p className={css.title}>Laptopul potrivit pentru tine</p>
+      <Laptop />
+      <div className={css.options}>
+        <p>Alege memoria</p>
+        <div className={css.choices}>
+          {memory.map((size) => (
+            <span key={size}>{size}</span>
           ))}
         </div>
       </div>
@@ -132,7 +129,7 @@ function Shop() {
 }
 
 const layouts: Record<TradeId, { menu: string[]; page: ReactNode }> = {
-  auto: { menu: ["Revizii", "Frâne", "Contact"], page: <Auto /> },
+  tech: { menu: ["Laptopuri", "Accesorii", "Contact"], page: <Tech /> },
   salon: { menu: ["Servicii", "Echipă", "Contact"], page: <Salon /> },
   dentist: { menu: ["Tratamente", "Medici", "Contact"], page: <Dentist /> },
   shop: { menu: ["Produse", "Oferte", "Coș"], page: <Shop /> },

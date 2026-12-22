@@ -79,7 +79,7 @@ test("call and WhatsApp links work and report events without personal data", asy
 
 test("redraws the example site as plain text without sending the name", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("img", { name: /Numele firmei tale.*Service auto/ })).toBeVisible();
+  await expect(page.getByRole("img", { name: /Numele firmei tale.*Magazin IT/ })).toBeVisible();
   const requests: string[] = [];
   page.on("request", (request) =>
     requests.push(decodeURIComponent(`${request.url()} ${request.postData() ?? ""}`)),

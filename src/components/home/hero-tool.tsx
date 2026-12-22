@@ -9,7 +9,7 @@ const maxLength = 40;
 export function HeroTool() {
   const id = useId();
   const [typed, setTyped] = useState(defaultName);
-  const [trade, setTrade] = useState<TradeId>("auto");
+  const [trade, setTrade] = useState<TradeId>("tech");
   const name = typed.trim().slice(0, maxLength) || defaultName;
   return (
     <div className="flex min-w-0 flex-col gap-5">
