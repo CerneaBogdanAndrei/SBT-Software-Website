@@ -18,9 +18,7 @@ export default function NotFound() {
       <Header current={null} />
       <main id="continut" tabIndex={-1} className="bg-accent outline-none">
         <div className="container-site py-14 lg:py-24">
-          <p className="text-[clamp(6rem,30vw,20rem)] leading-[0.8] font-display font-bold">
-            404
-          </p>
+          <p className="font-display text-[clamp(6rem,30vw,20rem)] leading-[0.8] font-bold">404</p>
           <h1 className="mt-8 display-2">Pagina nu există</h1>
           <p className="mt-3 max-w-[50ch] text-lg">
             Adresa e greșită sau pagina a fost mutată. Poate cauți una dintre acestea:
