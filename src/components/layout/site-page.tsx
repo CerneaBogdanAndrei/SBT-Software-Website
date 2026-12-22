@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { PageId } from "@/config/pages";
-import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { Breadcrumbs, type BreadcrumbTone } from "@/components/ui/breadcrumbs";
 import { JsonLd } from "@/components/ui/json-ld";
 import { crumbsFor, type Crumb } from "@/lib/seo/breadcrumbs";
 import { breadcrumbSchema, type SchemaNode } from "@/lib/seo/structured-data";
@@ -32,7 +32,7 @@ export function SitePage({
   children: ReactNode;
   schemas?: SchemaNode[];
   trail?: Crumb[];
-  breadcrumbTone?: "light" | "ink";
+  breadcrumbTone?: BreadcrumbTone;
 }) {
   const crumbs = [...crumbsFor(page), ...trail];
   const nodes = crumbs.length > 1 ? [breadcrumbSchema(crumbs), ...schemas] : schemas;

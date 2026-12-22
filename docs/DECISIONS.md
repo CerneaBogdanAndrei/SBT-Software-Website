@@ -20,6 +20,18 @@
 - **Engleza, mai târziu:** paginile românești rămân la rădăcină, engleza vine sub `/en`, cu propriul layout și `hreflang`.
 - **PostgreSQL portabil** (`embedded-postgres`) pentru dezvoltare și e2e, PGlite pentru testele unitare. În CI rulează PostgreSQL în container.
 
+## Identitate vizuală
+
+Schimbată la 22 decembrie 2026, la cererea proprietarului. Prima variantă, galben cu negru și litere groase, arăta ca o firmă de construcții. Textul de aici înlocuiește secțiunea 7 din planul inițial.
+
+- **Direcția: previzualizare live.** Prima pagină are o unealtă care redesenează un site-exemplu după numele firmei și domeniu. Vizitatorul vede software care face ceva util.
+- **Culori:** mentă `#D3F3E2`, pin `#08312A`, verde `#00684A`, alb și roz `#FF7FB0`. Rozul apare doar ca semn mic sau sub text de culoarea pinului.
+- **Fonturi:** Gabarito la titluri, Onest la text, servite de pe domeniul nostru.
+- **Exemplele** (stocuri, fișă de service, ofertă, rezultat de căutare) sunt desenate în cod și marcate „Exemplu”. Nu arată clienți, prețuri sau rezultate.
+- **Numele scris în unealtă** rămâne în browser: nu este trimis, salvat sau înregistrat.
+- **Semnul mărcii** este cursorul roz de după nume.
+- Temele sezoniere păstrează aceleași roluri de culoare. Ferestrele-exemplu nu se colorează după temă.
+
 ## Formulare
 
 - Honeypot: cererea se salvează ca `spam`, fără email. Dacă un om îl completează din greșeală prin autofill, cererea nu se pierde.

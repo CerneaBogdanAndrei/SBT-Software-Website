@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 
 const controlClass =
-  "block w-full min-h-12 border-2 border-ink bg-paper px-3.5 py-2.5 text-base text-ink transition-colors duration-150 hover:bg-grey-100 focus-visible:bg-paper disabled:cursor-not-allowed disabled:border-grey-400 disabled:bg-grey-100 disabled:text-grey-700 aria-invalid:border-error aria-invalid:bg-error-soft";
+  "block w-full min-h-12 rounded-md border border-grey-500 bg-paper px-3.5 py-2.5 text-base text-ink transition-colors duration-150 hover:bg-grey-100 focus-visible:bg-paper disabled:cursor-not-allowed disabled:border-grey-400 disabled:bg-grey-100 disabled:text-grey-700 aria-invalid:border-error aria-invalid:bg-error-soft";
 
 type FieldFrameProps = {
   id: string;
@@ -101,7 +101,7 @@ export function Checkbox({
 }: { id: string; label: ReactNode } & Omit<ComponentProps<"input">, "id" | "type">) {
   return (
     <label htmlFor={id} className="flex min-h-11 cursor-pointer items-center gap-3">
-      <input id={id} type="checkbox" className="size-6 shrink-0 accent-ink" {...props} />
+      <input id={id} type="checkbox" className="size-6 shrink-0 accent-brand" {...props} />
       <span>{label}</span>
     </label>
   );

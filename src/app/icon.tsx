@@ -15,15 +15,16 @@ export default async function BrandIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: brand.colors.accent,
-        color: brand.colors.ink,
-        fontFamily: "Archivo, ArchivoExt",
-        fontWeight: 900,
-        fontSize: brand.shortName.length > 2 ? 28 : 40,
-        letterSpacing: -1,
+        background: brand.colors.brand,
+        color: brand.colors.paper,
+        fontFamily: "Gabarito, GabaritoExt",
+        fontWeight: 700,
+        fontSize: 50,
+        borderRadius: 14,
       }}
     >
-      {brand.shortName}
+      {brand.shortName.charAt(0)}
+      <div style={{ width: 7, height: 38, marginLeft: 4, background: brand.colors.mark }} />
     </div>,
     { ...size, fonts: await ogFonts() },
   );

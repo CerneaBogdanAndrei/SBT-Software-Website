@@ -28,8 +28,16 @@ describe("source rules", () => {
   it("keeps design tokens equal to the brand colors", () => {
     const css = read("app/globals.css").toLowerCase();
     expect(css).toContain(`--color-accent: ${brand.colors.accent.toLowerCase()}`);
+    expect(css).toContain(`--color-brand: ${brand.colors.brand.toLowerCase()}`);
+    expect(css).toContain(`--color-pink: ${brand.colors.mark.toLowerCase()}`);
     expect(css).toContain(`--color-ink: ${brand.colors.ink.toLowerCase()}`);
     expect(css).toContain(`--color-paper: ${brand.colors.paper.toLowerCase()}`);
+  });
+
+  it("never brings back the first visual identity", () => {
+    const old = /ffce1f|#141414|archivo|font-stretch|space.grotesk/i;
+    const offenders = files.filter((file) => !file.startsWith("test/") && old.test(read(file)));
+    expect(offenders).toEqual([]);
   });
 
   it("makes no ranking promises", () => {

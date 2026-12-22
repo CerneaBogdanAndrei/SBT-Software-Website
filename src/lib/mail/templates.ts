@@ -17,8 +17,8 @@ export function escapeHtml(value: string): string {
 }
 
 function layout(heading: string, body: string): string {
-  const { ink, accent, paper } = brand.colors;
-  return `<!doctype html><html lang="ro"><body style="margin:0;background:${paper};color:${ink};font-family:Arial,sans-serif;font-size:16px;line-height:1.5"><div style="max-width:560px;margin:0 auto;padding:24px"><p style="background:${ink};color:${accent};padding:12px 16px;font-weight:bold;margin:0 0 24px">${escapeHtml(brand.name)}</p><h1 style="font-size:22px">${escapeHtml(heading)}</h1>${body}</div></body></html>`;
+  const { ink, brand: green, mark, paper } = brand.colors;
+  return `<!doctype html><html lang="ro"><body style="margin:0;background:${paper};color:${ink};font-family:Onest,'Segoe UI',Verdana,sans-serif;font-size:16px;line-height:1.5"><div style="max-width:560px;margin:0 auto;padding:24px"><p style="background:${green};color:${paper};border-radius:10px;padding:14px 18px;font-size:18px;font-weight:bold;margin:0 0 24px">${escapeHtml(brand.name)}<span style="display:inline-block;width:4px;height:18px;margin-left:5px;background:${mark};vertical-align:-3px"></span></p><h1 style="font-size:22px">${escapeHtml(heading)}</h1>${body}</div></body></html>`;
 }
 
 const securityEvents = {

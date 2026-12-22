@@ -29,7 +29,7 @@ export function ContactSection({
     <section
       id={formAnchor}
       aria-labelledby={`${formAnchor}-titlu`}
-      className="-mt-0.5 border-t-2 border-ink"
+      className="border-t border-grey-200"
     >
       <div className="grid lg:grid-cols-[5fr_7fr]">
         <div className="bg-accent px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
@@ -53,7 +53,7 @@ export function ContactSection({
         </div>
         <div className="relative px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-20 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-14">
           <noscript>
-            <p className="mb-6 border-2 border-ink bg-grey-100 p-4 font-semibold">
+            <p className="mb-6 rounded-md bg-grey-100 p-4 font-semibold">
               Formularul are nevoie de JavaScript. Dacă este oprit, folosește datele de contact de
               pe această pagină.
             </p>

@@ -1,13 +1,14 @@
 import type { AccordionItem } from "@/components/ui/accordion";
+import { Keep } from "@/components/ui/keep-hyphens";
 
 function Answer({ causes, next }: { causes: string; next: string }) {
   return (
     <>
       <p>
-        <strong>Cauze probabile:</strong> {causes}
+        <strong>Cauze probabile:</strong> <Keep>{causes}</Keep>
       </p>
       <p>
-        <strong>Ce faci acum:</strong> {next}
+        <strong>Ce faci acum:</strong> <Keep>{next}</Keep>
       </p>
     </>
   );

@@ -12,7 +12,7 @@ const menuId = "meniu-mobil";
 export function Header({ current }: { current: PageId | null }) {
   const links = mainNavigation.filter((item) => isPublished(item.page));
   return (
-    <header className="site-header sticky top-0 z-30 border-b-2 border-ink bg-paper">
+    <header className="site-header sticky top-0 z-30 border-b border-grey-200 bg-paper">
       <div className="container-site flex min-h-16 items-center justify-between gap-4">
         <Link href="/" className="inline-flex min-h-11 items-center">
           <Wordmark />
@@ -25,7 +25,7 @@ export function Header({ current }: { current: PageId | null }) {
                 <Link
                   href={pages[item.page].path}
                   aria-current={current === item.page ? "page" : undefined}
-                  className="inline-flex min-h-16 items-center px-3 text-base font-semibold whitespace-nowrap transition-colors duration-150 hover:bg-accent aria-[current=page]:shadow-[inset_0_-6px_0_var(--color-accent)] xl:px-4"
+                  className="inline-flex min-h-16 items-center px-3 text-base font-semibold whitespace-nowrap transition-colors duration-150 hover:text-brand hover:underline hover:underline-offset-8 aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-brand)] xl:px-4"
                 >
                   {item.label}
                 </Link>
@@ -34,17 +34,13 @@ export function Header({ current }: { current: PageId | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink
-            href={offerHrefFrom(current)}
-            tone="accent"
-            className="hidden! sm:inline-flex!"
-          >
+          <ButtonLink href={offerHrefFrom(current)} className="hidden! sm:inline-flex!">
             Cere ofertă
           </ButtonLink>
           <button
             type="button"
             popoverTarget={menuId}
-            className="inline-flex min-h-12 items-center gap-2 border-2 border-ink px-3.5 font-bold transition-colors duration-150 hover:bg-ink hover:text-paper lg:hidden"
+            className="inline-flex min-h-12 items-center gap-2 rounded-md border border-grey-500 px-3.5 font-bold transition-colors duration-150 hover:bg-accent lg:hidden"
           >
             <Icon name="menu" className="size-5 max-[22rem]:hidden" />
             Meniu
@@ -69,13 +65,13 @@ function MobileMenu({
       popover="auto"
       className="mobile-menu flex-col overflow-y-auto bg-accent text-ink"
     >
-      <div className="container-site flex min-h-16 shrink-0 items-center justify-between border-b-2 border-ink">
+      <div className="container-site flex min-h-16 shrink-0 items-center justify-between">
         <Wordmark />
         <button
           type="button"
           popoverTarget={menuId}
           popoverTargetAction="hide"
-          className="inline-flex min-h-12 items-center gap-2 border-2 border-ink px-3.5 font-bold hover:bg-ink hover:text-paper"
+          className="inline-flex min-h-12 items-center gap-2 rounded-md border border-ink px-3.5 font-bold hover:bg-paper"
         >
           <Icon name="close" />
           Închide
@@ -84,14 +80,13 @@ function MobileMenu({
       <nav aria-label="Meniu mobil" className="container-site">
         <ul>
           {links.map((item) => (
-            <li key={item.page} className="border-b-2 border-ink">
+            <li key={item.page} className="border-t border-ink/20 first:border-t-0">
               <Link
                 href={pages[item.page].path}
                 aria-current={current === item.page ? "page" : undefined}
-                className="flex min-h-16 items-center justify-between py-3 display-3 aria-[current=page]:underline aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8"
+                className="flex min-h-16 items-center py-3 display-3 aria-[current=page]:underline aria-[current=page]:decoration-4 aria-[current=page]:underline-offset-8"
               >
                 {item.label}
-                <Icon name="arrow" />
               </Link>
             </li>
           ))}

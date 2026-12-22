@@ -70,7 +70,7 @@ export function ThemeEffects() {
           pausedByVisitor = !paused;
           setPaused(!paused);
         }}
-        className="fixed bottom-20 left-3 z-20 grid size-11 place-items-center border-2 border-ink bg-paper lg:bottom-4"
+        className="fixed bottom-20 left-3 z-20 grid size-11 place-items-center rounded-md border border-grey-500 bg-paper lg:bottom-4"
       >
         <Icon name={paused ? "play" : "pause"} />
         <span className="sr-only">{paused ? "Pornește animația" : "Oprește animația"}</span>

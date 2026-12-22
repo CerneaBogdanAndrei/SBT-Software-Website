@@ -52,6 +52,18 @@ Do not run `typecheck` and `build` at the same time: both write `.next/types`.
 - New browser sources go through `src/lib/security/csp.ts`. Never add `unsafe-inline` or `unsafe-eval`.
 - GitHub Actions and Docker images stay pinned by hash.
 
+## Visual identity
+
+Direction "Live preview". It must read as a software company. Reasons are in `docs/DECISIONS.md`.
+
+- Colors come only from the tokens in `globals.css`: mint ground, green dominant, pine text, white surfaces. Pink only as a small mark or behind pine text.
+- Fonts: Gabarito for headlines (`display-1` to `display-3`), Onest for text.
+- Explain services with working interface pieces from `src/components/demo`, always marked "Exemplu".
+- Each home section has its own composition. No repeated card grids, no small caps labels, no arrows after links.
+- Never yellow with black, Archivo, expanded heavy type, thick black rules, hazard, steel or port references. A test fails otherwise.
+- Motion is CSS only: one entrance on the hero, then only as a response to the visitor.
+- Wrap text with hyphenated words in `Keep`, so "site-ul" never breaks.
+
 ## Conventions
 
 - Server Components by default. `"use client"` only for real interactivity.

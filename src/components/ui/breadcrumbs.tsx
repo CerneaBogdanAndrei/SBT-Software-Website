@@ -1,19 +1,23 @@
 import Link from "next/link";
 import type { Crumb } from "@/lib/seo/breadcrumbs";
 
+export type BreadcrumbTone = "light" | "accent";
+
+const tones: Record<BreadcrumbTone, string> = {
+  light: "bg-paper text-ink",
+  accent: "bg-accent text-ink",
+};
+
 export function Breadcrumbs({
   crumbs,
   tone = "light",
 }: {
   crumbs: Crumb[];
-  tone?: "light" | "ink";
+  tone?: BreadcrumbTone;
 }) {
   if (crumbs.length < 2) return null;
   return (
-    <nav
-      aria-label="Fir de navigare"
-      className={tone === "ink" ? "on-ink bg-ink text-paper" : "bg-paper text-ink"}
-    >
+    <nav aria-label="Fir de navigare" className={tones[tone]}>
       <ol className="container-site flex flex-wrap items-center gap-x-2 text-sm">
         {crumbs.map((crumb, index) => {
           const last = index === crumbs.length - 1;

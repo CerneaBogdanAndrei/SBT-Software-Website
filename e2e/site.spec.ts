@@ -77,8 +77,34 @@ test("call and WhatsApp links work and report events without personal data", asy
   expect(event).toEqual({ event: "call_click", page: "service", service: "service" });
 });
 
+test("redraws the example site as plain text without sending the name", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("img", { name: /Numele firmei tale.*Service auto/ })).toBeVisible();
+  const requests: string[] = [];
+  page.on("request", (request) =>
+    requests.push(decodeURIComponent(`${request.url()} ${request.postData() ?? ""}`)),
+  );
+  const field = page.getByLabel("Scrie numele firmei");
+  await field.fill("");
+  await field.pressSequentially("<b>Șerban</b> și fiii, un nume mai lung de patruzeci");
+  expect((await field.inputValue()).length).toBe(40);
+  await page.getByRole("radio", { name: "Salon" }).check({ force: true });
+  const preview = page.getByRole("img", { name: /<b>Șerban<\/b>.*Salon/ });
+  await expect(preview).toBeVisible();
+  await expect(preview.locator("b")).toHaveCount(0);
+  await field.fill("   ");
+  await expect(page.getByRole("img", { name: /Numele firmei tale/ })).toBeVisible();
+  expect(requests.filter((request) => /erban|fiii/i.test(request))).toEqual([]);
+});
+
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
+
+  test("shows the default example instead of dead controls", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("img", { name: /Numele firmei tale/ })).toBeVisible();
+    await expect(page.getByLabel("Scrie numele firmei")).toBeHidden();
+  });
 
   test("shows content, contact data and open answers", async ({ page }) => {
     await page.goto("/service-calculatoare-galati");

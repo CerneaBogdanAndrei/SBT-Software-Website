@@ -6,7 +6,7 @@ import { storeAppScreenshots } from "@/config/store-app";
 export function StoreAppProof() {
   if (storeAppScreenshots.length === 0) return null;
   return (
-    <section aria-labelledby="dovada-titlu" className="border-y-2 border-ink bg-grey-100">
+    <section aria-labelledby="dovada-titlu" className="bg-grey-100">
       <div className="container-site section-y">
         <h2 id="dovada-titlu" className="max-w-[18ch] display-2">
           Aplicația noastră de gestiune pentru magazine
@@ -35,7 +35,7 @@ export function ScreenshotList() {
               height={shot.height}
               alt={shot.alt}
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="h-auto w-full border-2 border-ink"
+              className="h-auto w-full rounded-lg border border-grey-200"
             />
             <figcaption className="mt-2 text-sm text-grey-700">{shot.caption}</figcaption>
           </figure>

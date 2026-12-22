@@ -26,6 +26,8 @@ function colorRules(colors: ThemeColors): string {
   const onAccent = {
     "--color-ink": colors.onAccent,
     "--color-ink-soft": colors.onAccent,
+    "--color-brand": colors.onAccent,
+    "--color-brand-deep": colors.onAccent,
     "--color-paper": colors.paperOnAccent,
     "--color-grey-700": colors.onAccent,
     color: colors.onAccent,
@@ -39,6 +41,8 @@ function colorRules(colors: ThemeColors): string {
       "--color-accent-deep": colors.accentDeep,
       "--color-ink": colors.ink,
       "--color-ink-soft": colors.inkSoft,
+      "--color-brand": colors.ink,
+      "--color-brand-deep": colors.inkSoft,
     }),
     rule(["::selection"], { background: colors.ink, color: "#FFFFFF" }),
     rule(accentSurfaces, onAccent),
@@ -52,6 +56,8 @@ function colorRules(colors: ThemeColors): string {
     rule(within(dark, accentSurfaces), {
       "--color-ink": colors.ink,
       "--color-ink-soft": colors.inkSoft,
+      "--color-brand": colors.ink,
+      "--color-brand-deep": colors.inkSoft,
       "--color-paper": "#FFFFFF",
       color: colors.ink,
     }),

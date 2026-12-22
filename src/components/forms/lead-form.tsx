@@ -181,7 +181,7 @@ export function LeadForm({
 
   if (status === "sent") {
     return (
-      <div role="status" className="border-2 border-ink bg-success-soft p-6 sm:p-8">
+      <div role="status" className="rounded-lg bg-success-soft p-6 sm:p-8">
         <h3 ref={resultRef} tabIndex={-1} className="display-3 outline-none">
           Am primit cererea ta
         </h3>
@@ -297,7 +297,7 @@ export function LeadForm({
       <div ref={challengeRef} className="empty:hidden" />
       <div ref={alertRef} role="alert" tabIndex={-1} className="outline-none empty:hidden">
         {failure ? (
-          <div className="border-2 border-error bg-error-soft p-4">
+          <div className="rounded-md border border-error bg-error-soft p-4">
             <p className="font-bold text-error">{failure}</p>
             {directContact}
           </div>

@@ -11,15 +11,15 @@ export function StickyActionBar({ page }: { page: PageId }) {
     <div
       role="region"
       aria-label="Acțiuni rapide"
-      className="action-bar sticky bottom-0 z-20 grid auto-cols-fr grid-flow-col gap-2 border-t-2 border-ink bg-paper px-3 pt-2 lg:hidden"
+      className="action-bar sticky bottom-0 z-20 grid auto-cols-fr grid-flow-col gap-2 border-t border-grey-200 bg-paper px-3 pt-2 lg:hidden"
     >
       {showsContact ? (
         <>
-          <CallButton page={page} service={service} tone="accent" label="Sună" />
-          <WhatsAppButton page={page} service={service} tone="ink" label="WhatsApp" />
+          <CallButton page={page} service={service} label="Sună" />
+          <WhatsAppButton page={page} service={service} label="WhatsApp" />
         </>
       ) : (
-        <ButtonLink href={quoteHref(page)} tone="accent">
+        <ButtonLink href={quoteHref(page)}>
           {audience === "consumer" ? "Descrie problema" : "Cere ofertă"}
         </ButtonLink>
       )}

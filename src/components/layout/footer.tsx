@@ -18,7 +18,7 @@ export function Footer({ page }: { page: PageId | null }) {
     "inline-flex min-h-11 items-center underline-offset-4 hover:text-accent hover:underline";
 
   return (
-    <footer className="site-footer on-ink overflow-hidden bg-ink text-paper">
+    <footer className="site-footer on-ink bg-ink text-paper">
       <div className="container-site grid gap-x-8 gap-y-10 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="sm:col-span-2 lg:col-span-1">
           <p className="display-3">{brand.name}</p>
@@ -50,7 +50,7 @@ export function Footer({ page }: { page: PageId | null }) {
         </div>
         {footerNavigation.map((group) => (
           <nav key={group.heading} aria-label={group.heading}>
-            <h2 className="border-b-2 border-accent pb-2 font-bold">{group.heading}</h2>
+            <h2 className="font-display text-lg font-semibold">{group.heading}</h2>
             <ul className="mt-2">
               {group.pages.filter(isPageAvailable).map((id) => (
                 <li key={id}>
@@ -79,9 +79,9 @@ export function Footer({ page }: { page: PageId | null }) {
       </div>
       <p
         aria-hidden="true"
-        className="-mb-[0.24em] text-center text-[clamp(7rem,30vw,27rem)] leading-[0.8] font-black tracking-[-0.05em] text-accent [font-stretch:125%] select-none"
+        className="container-site pt-2 pb-8 font-display text-[clamp(2.75rem,15.2vw,13rem)] leading-none font-bold tracking-[-0.04em] whitespace-nowrap text-accent select-none"
       >
-        {brand.shortName}
+        {brand.name}
       </p>
     </footer>
   );

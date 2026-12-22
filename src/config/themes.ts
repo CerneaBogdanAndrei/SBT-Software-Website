@@ -48,8 +48,8 @@ export const siteThemes: readonly SiteTheme[] = [
   {
     key: defaultThemeKey,
     name: "Tema implicită",
-    description: "Aspectul obișnuit al site-ului: galben, negru și alb, fără decoruri.",
-    previewColors: ["#FFCE1F", "#141414", "#F2F2F0", "#FFFFFF"],
+    description: "Aspectul obișnuit al site-ului: mentă, verde și alb, fără decoruri.",
+    previewColors: ["#D3F3E2", "#00684A", "#08312A", "#FFFFFF"],
     colors: null,
     garland: [],
     motif: null,

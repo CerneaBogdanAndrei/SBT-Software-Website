@@ -15,7 +15,7 @@ function initials(name: string): string {
 
 export function TeamMember({ person }: { person: Person }) {
   return (
-    <li className="grid grid-cols-[6rem_1fr] gap-5 border-t-2 border-ink pt-5 md:block">
+    <li className="grid grid-cols-[6rem_1fr] gap-5 border-t border-grey-400 pt-5 md:block">
       {person.photo ? (
         <Image
           src={person.photo.src}
@@ -28,7 +28,7 @@ export function TeamMember({ person }: { person: Person }) {
       ) : (
         <span
           aria-hidden="true"
-          className="grid aspect-square w-full place-items-center bg-accent text-3xl font-black [font-stretch:125%] md:aspect-5/3 md:text-7xl"
+          className="grid aspect-square w-full place-items-center rounded-lg bg-accent font-display text-3xl font-bold md:aspect-5/3 md:text-7xl"
         >
           {initials(person.name)}
         </span>

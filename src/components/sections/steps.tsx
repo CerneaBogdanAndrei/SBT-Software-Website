@@ -13,10 +13,7 @@ export function Steps({
 }) {
   const ink = tone === "ink";
   return (
-    <section
-      aria-label={heading}
-      className={ink ? "on-ink bg-ink text-paper" : "border-t-2 border-ink bg-paper"}
-    >
+    <section aria-label={heading} className={ink ? "on-ink bg-ink text-paper" : "bg-paper"}>
       <div className="container-site section-y">
         <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
           <h2 className="display-2">{heading}</h2>
@@ -27,7 +24,7 @@ export function Steps({
           ) : null}
         </div>
         <ol
-          className={`mt-10 grid lg:mt-14 lg:auto-cols-fr lg:grid-flow-col ${ink ? "border-accent" : "border-ink"} border-t-4`}
+          className={`mt-10 grid lg:mt-14 lg:auto-cols-fr lg:grid-flow-col ${ink ? "border-accent" : "border-brand"} border-t-2`}
         >
           {steps.map((step, index) => (
             <li
@@ -36,7 +33,7 @@ export function Steps({
             >
               <span
                 aria-hidden="true"
-                className={`text-5xl leading-none font-black [font-stretch:125%] lg:text-7xl ${ink ? "text-accent" : "text-ink"}`}
+                className={`font-display text-5xl leading-none font-bold lg:text-7xl ${ink ? "text-accent" : "text-brand"}`}
               >
                 {index + 1}
               </span>

@@ -1,13 +1,5 @@
-import { Fragment, type ReactNode } from "react";
-
-function keepHyphenatedWords(title: string): ReactNode {
-  return title.split(" ").map((word, index) => (
-    <Fragment key={`${index}-${word}`}>
-      {index > 0 ? " " : null}
-      {word.includes("-") ? <span className="whitespace-nowrap">{word}</span> : word}
-    </Fragment>
-  ));
-}
+import type { ReactNode } from "react";
+import { keepHyphens } from "@/components/ui/keep-hyphens";
 
 export function PageHero({
   title,
@@ -28,9 +20,9 @@ export function PageHero({
     ink: "on-ink bg-ink text-paper",
   };
   return (
-    <section className={`page-hero border-b-2 border-ink ${tones[tone]}`}>
+    <section className={`page-hero ${tones[tone]}`}>
       <div className="container-site pt-10 pb-12 sm:pt-14 lg:pt-16 lg:pb-14">
-        <h1 className="max-w-[19ch] display-1">{keepHyphenatedWords(title)}</h1>
+        <h1 className="max-w-[19ch] display-1">{keepHyphens(title)}</h1>
         <div
           className={`mt-8 grid gap-8 lg:mt-10 lg:gap-14 ${aside ? "lg:grid-cols-[7fr_5fr] lg:items-end" : ""}`}
         >

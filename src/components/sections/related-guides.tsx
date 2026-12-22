@@ -11,9 +11,9 @@ export function RelatedGuides({ service }: { service: ServiceId }) {
       <h2 id="ghiduri-titlu" className="display-2">
         Citește înainte să ne scrii
       </h2>
-      <ul className="mt-8 border-b border-grey-400">
+      <ul className="mt-8 border-b border-grey-200">
         {guides.map((guide) => (
-          <li key={guide.slug} className="border-t border-grey-400 py-5">
+          <li key={guide.slug} className="border-t border-grey-200 py-5">
             <Link
               href={`${pages.ghiduri.path}/${guide.slug}`}
               className="inline-flex min-h-11 items-center display-3 underline underline-offset-4"

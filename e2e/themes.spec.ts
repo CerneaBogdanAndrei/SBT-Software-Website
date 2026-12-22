@@ -65,7 +65,7 @@ test("activates a theme from the admin page after confirmation", async ({ page, 
   await page.getByRole("button", { name: "Da, activează" }).click();
   await expect(page.getByText("Tema a fost actualizată.")).toBeVisible();
   await expect(card.getByText("Activă", { exact: true })).toBeVisible();
-  expect(await accent(page)).toBe("#ffce1f");
+  expect(await accent(page)).toBe("#d3f3e2");
 
   const visitor = await context.browser()?.newPage();
   if (!visitor) throw new Error("No browser");

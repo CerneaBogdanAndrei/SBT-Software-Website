@@ -49,11 +49,11 @@ describe("theme registry", () => {
       [colors.onAccent, colors.accentDeep],
       [colors.paperOnAccent, colors.onAccent],
       [colors.ink, "#FFFFFF"],
-      [colors.ink, "#F2F2F0"],
+      [colors.ink, "#F0F8F4"],
       [colors.inkSoft, "#FFFFFF"],
       [colors.accentOnInk, colors.ink],
       [colors.accentOnInkDeep, colors.ink],
-      ["#DEDEDB", colors.ink],
+      ["#D5E4DC", colors.ink],
     ];
     for (const [text, background] of pairs) {
       expect(contrast(text, background), `${text} on ${background}`).toBeGreaterThanOrEqual(4.5);

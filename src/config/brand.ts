@@ -7,7 +7,7 @@ export type Brand = {
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
-  colors: { accent: string; ink: string; paper: string };
+  colors: { accent: string; brand: string; ink: string; mark: string; paper: string };
 };
 
 const ownerBrand: Brand = {
@@ -17,7 +17,13 @@ const ownerBrand: Brand = {
   email: null,
   phone: null,
   whatsapp: null,
-  colors: { accent: "#FFCE1F", ink: "#141414", paper: "#FFFFFF" },
+  colors: {
+    accent: "#D3F3E2",
+    brand: "#00684A",
+    ink: "#08312A",
+    mark: "#FF7FB0",
+    paper: "#FFFFFF",
+  },
 };
 
 export const brand: Brand = fixturesEnabled
