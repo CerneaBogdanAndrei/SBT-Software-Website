@@ -10,7 +10,7 @@ for (const width of [320, 360, 412, 768, 1024, 1440]) {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         smallTargets: [...document.querySelectorAll("a, button, input, select, textarea, summary")]
           .filter((element) => {
-            const box = element.getBoundingClientRect();
+            const box = (element.closest("label") ?? element).getBoundingClientRect();
             const hidden = box.width === 0 || element.closest("[aria-hidden=true]");
             const inline = element.closest("p, dd, li > p, .prose-site");
             const covering = getComputedStyle(element, "::after").position === "absolute";

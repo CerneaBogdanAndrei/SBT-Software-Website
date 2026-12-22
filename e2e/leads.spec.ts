@@ -1,12 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { expect, test } from "@playwright/test";
-import { fillLead, leadsNamed, randomAddress, sql, waitForMinimumFillTime } from "./support";
+import { fillLead, leadsNamed, randomAddress, waitForMinimumFillTime } from "./support";
 
 test.beforeEach(async ({ context }) => {
   await context.setExtraHTTPHeaders({ "x-forwarded-for": randomAddress() });
 });
-
-test.afterAll(() => sql.end());
 
 const submit = "form button[type=submit]";
 

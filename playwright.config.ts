@@ -51,12 +51,19 @@ export default defineConfig({
   projects: [
     {
       name: "desktop",
+      testIgnore: /themes\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], channel: process.env.CI ? undefined : "chrome" },
     },
     {
       name: "mobile",
       testMatch: /(responsive|accessibility)\.spec\.ts/,
       use: { viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true },
+    },
+    {
+      name: "themes",
+      testMatch: /themes\.spec\.ts/,
+      dependencies: ["desktop", "mobile"],
+      use: { ...devices["Desktop Chrome"], channel: process.env.CI ? undefined : "chrome" },
     },
   ],
   webServer: process.env.DATABASE_URL

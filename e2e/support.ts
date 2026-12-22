@@ -17,6 +17,8 @@ export const templates = [
   "/program-gestiune",
   "/montaj-calculatoare",
   "/preturi",
+  "/cere-oferta",
+  "/admin",
   "/proiecte",
   "/proiecte/proiect-de-test",
   "/ghiduri",
