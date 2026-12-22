@@ -9,6 +9,7 @@ export function createDatabase(url: string, maxConnections = 10) {
     max: maxConnections,
     connect_timeout: 5,
     idle_timeout: 30,
+    onnotice: () => undefined,
   });
   return { db: drizzle(client, { schema }) as Database, close: () => client.end({ timeout: 5 }) };
 }
