@@ -90,7 +90,7 @@ export async function inspectSite(
     throw new SiteCheckError("not-html");
   }
   const robots = await robotsFor(url);
-  const checks = analyzeHtml({
+  const checks = await analyzeHtml({
     html: response.body,
     finalUrl: url,
     headers: response.headers,

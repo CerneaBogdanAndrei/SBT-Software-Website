@@ -313,20 +313,53 @@ describe("html analysis", () => {
     hasSitemap: true,
     robotsAllowGoogle: true,
   };
-  const statusOf = (body: string, id: string, extra: object = {}) =>
-    analyzeHtml({ ...base, ...extra, html: body }).find((check) => check.id === id)?.status;
+  const statusOf = async (body: string, id: string, extra: object = {}) =>
+    (await analyzeHtml({ ...base, ...extra, html: body })).find((check) => check.id === id)?.status;
 
-  it("flags missing and blocked elements", () => {
-    expect(statusOf("<p>x</p>", "title")).toBe("fail");
-    expect(statusOf("<p>x</p>", "viewport")).toBe("fail");
-    expect(statusOf("<h1>a</h1><h1>b</h1>", "headings")).toBe("warn");
-    expect(statusOf('<meta name="robots" content="noindex">', "indexable")).toBe("fail");
-    expect(statusOf("", "indexable", { headers: { "x-robots-tag": "noindex" } })).toBe("fail");
-    expect(statusOf("", "indexable", { robotsAllowGoogle: false })).toBe("fail");
-    expect(statusOf('<script type="application/ld+json">{bad</script>', "structuredData")).toBe(
+  it("flags missing and blocked elements", async () => {
+    expect(await statusOf("<p>x</p>", "title")).toBe("fail");
+    expect(await statusOf("<p>x</p>", "viewport")).toBe("fail");
+    expect(await statusOf("<h1>a</h1><h1>b</h1>", "headings")).toBe("warn");
+    expect(await statusOf('<meta name="robots" content="noindex">', "indexable")).toBe("fail");
+    expect(await statusOf("", "indexable", { headers: { "x-robots-tag": "noindex" } })).toBe(
       "fail",
     );
-    expect(statusOf("", "speed", { responseMs: 2500 })).toBe("fail");
+    expect(await statusOf("", "indexable", { robotsAllowGoogle: false })).toBe("fail");
+    expect(
+      await statusOf('<script type="application/ld+json">{bad</script>', "structuredData"),
+    ).toBe("fail");
+    expect(await statusOf("", "speed", { responseMs: 2500 })).toBe("fail");
+  });
+
+  it("reads messy but ordinary pages", async () => {
+    const page = `<!DOCTYPE html><HTML><head><svg><title>pictograma</title></svg>
+      <TITLE>Reparații centrale termice &amp; service</TITLE>
+      <META NAME="Viewport" content="width = device-width">
+      <script type="application/ld+json">{"a":"<h1>"}</script></head>
+      <body><ul><li>unu<li>doi</ul><p>text<h1>Titlu</h1><!-- <h1>ascuns</h1> --></body>`;
+    for (const id of ["title", "viewport", "headings", "structuredData"]) {
+      expect(await statusOf(page, id), id).toBe("pass");
+    }
+  });
+
+  it("never blocks the server on hostile markup", async () => {
+    const fill = (text: string) => text.repeat(Math.floor((2 * 1024 * 1024) / text.length));
+    const hostile = [
+      fill("<div>"),
+      fill("<a><table>"),
+      fill("<svg><desc>"),
+      fill("<b><i><p>"),
+      "<div>".repeat(390) + fill("</x>"),
+      `<title>${fill("a ")}`,
+      fill("&"),
+    ];
+    for (const page of hostile) {
+      const started = performance.now();
+      await statusOf(page, "title").catch((error: unknown) =>
+        expect(error).toBeInstanceOf(SiteCheckError),
+      );
+      expect(performance.now() - started).toBeLessThan(3000);
+    }
   });
 });
 

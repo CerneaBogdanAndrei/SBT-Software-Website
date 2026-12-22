@@ -54,10 +54,18 @@ export function AdminApp() {
 
   const onSignedOut = useCallback(() => setSession({ state: "signed-out" }), []);
 
-  if (session.state === "loading") return <p role="status">Se încarcă…</p>;
+  if (session.state === "loading") {
+    return (
+      <>
+        <h1 className="sr-only">Administrare</h1>
+        <p role="status">Se încarcă…</p>
+      </>
+    );
+  }
   if (session.state === "failed") {
     return (
       <div role="alert" className="grid justify-items-start gap-4">
+        <h1 className="display-2">Administrare</h1>
         <p>{adminErrorMessage(null)}</p>
         <Button onClick={load}>Reîncearcă</Button>
       </div>

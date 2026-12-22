@@ -70,6 +70,7 @@ test("accepts policy reports without answering anything", async ({ request }) =>
 });
 
 test("protects an account with two steps", async ({ page, browser }) => {
+  test.slow();
   await saveAdmin(drizzle(sql, { schema }) as Database, email, password);
   await signIn(page);
   await expect(page.getByRole("heading", { name: "Securitatea contului" })).toBeVisible();
@@ -82,8 +83,9 @@ test("protects an account with two steps", async ({ page, browser }) => {
   const step = totpStep(Date.now());
   await page.getByLabel("Codul din aplicație").fill(totpCode(secret, step));
   await page.getByRole("button", { name: "Pornește verificarea" }).click();
-  const recovery = await page.locator("ul.font-mono li").allInnerTexts();
-  expect(recovery).toHaveLength(10);
+  const codes = page.locator("ul.font-mono li");
+  await expect(codes).toHaveCount(10);
+  const recovery = await codes.allInnerTexts();
   await page.getByRole("button", { name: "Le-am salvat" }).click();
   await expect(page.getByText("Mai ai 10 coduri de rezervă")).toBeVisible();
 

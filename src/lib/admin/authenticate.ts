@@ -1,6 +1,6 @@
 import type { Database } from "@/db/client";
 import { adminEncryptionKey, rateLimitSecret, type Env } from "@/lib/env";
-import { logger } from "@/lib/logger";
+import { errorCode, logger } from "@/lib/logger";
 import {
   consumeRateLimit,
   loginAccountRule,
@@ -30,7 +30,11 @@ export async function authenticate(
   const { user, correct } = await checkPassword(db, email, credentials.password);
   if (!user || !correct) {
     logger.warn({ event: "admin_login_failed" });
-    if (user) await recordAudit(db, user.id, "login_failed", { step: "password" });
+    if (user) {
+      recordAudit(db, user.id, "login_failed", { step: "password" }).catch((error: unknown) =>
+        logger.error({ event: "audit_failed", code: errorCode(error) }),
+      );
+    }
     return { failure: "wrong-credentials" };
   }
   await refundRateLimit(db, loginAccountRule, email, secret);

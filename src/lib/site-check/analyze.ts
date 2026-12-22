@@ -1,8 +1,8 @@
 import type { IncomingHttpHeaders } from "node:http";
-import { load } from "cheerio";
+import { readPageFacts } from "./page-facts";
 import type { Check, CheckId, CheckStatus } from "./report";
 
-type PageFacts = {
+type PageInput = {
   html: string;
   finalUrl: URL;
   headers: IncomingHttpHeaders;
@@ -28,25 +28,12 @@ function isValidJson(text: string): boolean {
   }
 }
 
-export function analyzeHtml(facts: PageFacts): Check[] {
-  const $ = load(facts.html);
-  const meta = (name: string) =>
-    $("meta")
-      .filter((_, element) => $(element).attr("name")?.toLowerCase() === name)
-      .map((_, element) => $(element).attr("content") ?? "")
-      .get()
-      .join(",");
-
-  const titleLength = $("head > title").first().text().trim().length;
+export async function analyzeHtml(facts: PageInput): Promise<Check[]> {
+  const { title, mainHeadings, meta, jsonLd, microdata } = await readPageFacts(facts.html);
+  const titleLength = title.trim().length;
   const descriptionLength = meta("description").trim().length;
-  const mainHeadings = $("h1").length;
   const robots = `${meta("robots")},${meta("googlebot")},${headerText(facts.headers["x-robots-tag"])}`;
   const blocked = /noindex|\bnone\b/i.test(robots) || !facts.robotsAllowGoogle;
-  const jsonLd = $('script[type="application/ld+json"]')
-    .map((_, element) => $(element).text())
-    .get();
-  const microdata = $("[itemscope]").length > 0;
-
   const headings: CheckStatus = mainHeadings === 1 ? "pass" : mainHeadings === 0 ? "fail" : "warn";
   const structuredData: CheckStatus = jsonLd.some((text) => !isValidJson(text))
     ? "fail"

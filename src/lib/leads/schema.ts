@@ -47,7 +47,8 @@ export const leadFieldsSchema = z.object({
     .string()
     .trim()
     .min(10, "Scrie câteva cuvinte despre ce ai nevoie, minimum 10 caractere.")
-    .max(4000, "Mesajul poate avea cel mult 4000 de caractere."),
+    .max(4000, "Mesajul poate avea cel mult 4000 de caractere.")
+    .refine((value) => !value.includes("\u0000"), "Mesajul conține un caracter nepermis."),
   email: z
     .union([z.literal(""), z.email("Adresa de email nu pare corectă.").max(200)])
     .optional()
