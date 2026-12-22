@@ -16,7 +16,6 @@ export default function GuidesPage() {
   return (
     <SitePage page="ghiduri">
       <PageHero
-        tone="paper"
         title="Ghiduri practice"
         lead={
           <p>
@@ -26,7 +25,7 @@ export default function GuidesPage() {
         }
       />
       <section aria-label="Lista ghidurilor" className="container-site section-y">
-        <ul className="border-b-2 border-ink">
+        <ul className="border-b border-grey-400">
           {guides.map((guide) => (
             <GuideCard key={guide.slug} guide={guide} />
           ))}

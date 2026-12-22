@@ -10,9 +10,13 @@ test("admin is accessible while it loads", async ({ page }) => {
   expect(violations.map((item) => item.id)).toEqual([]);
 });
 
-for (const path of templates) {
-  test(`axe finds no problems on ${path}`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
+const visits = templates.flatMap((path) =>
+  (["light", "dark"] as const).map((colorScheme) => ({ path, colorScheme })),
+);
+
+for (const { path, colorScheme } of visits) {
+  test(`axe finds no problems on ${path} in ${colorScheme} mode`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme });
     await page.goto(path);
     await page.locator("details").evaluateAll((items) => {
       for (const item of items) {

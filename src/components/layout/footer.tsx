@@ -4,7 +4,7 @@ import { company } from "@/config/company";
 import { footerNavigation } from "@/config/navigation";
 import { pages, type PageId } from "@/config/pages";
 import { formatPhone, telHref } from "@/lib/contact-links";
-import { consumerLinks } from "@/config/legal";
+import { consumerAuthority, disputeResolution } from "@/config/legal";
 import { isPageAvailable } from "@/lib/content/availability";
 
 export function Footer({ page }: { page: PageId | null }) {
@@ -66,15 +66,22 @@ export function Footer({ page }: { page: PageId | null }) {
       <div className="container-site text-sm text-grey-200">
         <div className="border-t border-grey-700 py-6">
           {legalFacts.length > 0 ? <p>{legalFacts.join(" · ")}</p> : null}
-          <ul className="flex flex-wrap gap-x-6">
-            {consumerLinks.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} rel="noopener" className={`${linkClass} underline`}>
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="mt-2 flex flex-wrap items-center gap-x-8 gap-y-3">
+            <a href={disputeResolution.href} rel="noopener">
+              <picture>
+                <img
+                  src={disputeResolution.image.src}
+                  width={disputeResolution.image.width}
+                  height={disputeResolution.image.height}
+                  alt={disputeResolution.label}
+                  className="max-w-none"
+                />
+              </picture>
+            </a>
+            <a href={consumerAuthority.href} rel="noopener" className={`${linkClass} underline`}>
+              Protecția consumatorilor: {consumerAuthority.label}
+            </a>
+          </div>
         </div>
       </div>
       <p

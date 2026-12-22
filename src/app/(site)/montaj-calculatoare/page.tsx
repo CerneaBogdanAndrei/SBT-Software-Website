@@ -10,6 +10,7 @@ import { company } from "@/config/company";
 import { pages } from "@/config/pages";
 import { formatMoney, pricing } from "@/config/pricing";
 import { assemblyFaq } from "@/content/assembly-faq";
+import { PartsWindow } from "@/components/demo/parts-window";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/structured-data";
@@ -33,6 +34,7 @@ export default function AssemblyPage() {
       ]}
     >
       <PageHero
+        visual={<PartsWindow />}
         title="Calculator montat din piesele tale sau din lista noastră"
         lead={
           <p>
@@ -50,7 +52,7 @@ export default function AssemblyPage() {
         }
       />
 
-      <section aria-label="Două variante" className="border-b-2 border-ink">
+      <section aria-label="Două variante">
         <div className="grid lg:grid-cols-2">
           <div className="px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
             <h2 className="display-2">Ai deja piesele</h2>
@@ -59,8 +61,8 @@ export default function AssemblyPage() {
               unde le-ai cumpărat, iar noi răspundem pentru montaj.
             </p>
           </div>
-          <div className="on-ink bg-ink px-[clamp(1rem,4vw,2.5rem)] py-12 text-paper lg:py-20 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-14">
-            <h2 className="display-2 text-accent">Pornim de la buget</h2>
+          <div className="on-ink bg-brand px-[clamp(1rem,4vw,2.5rem)] py-12 text-paper lg:py-20 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-14">
+            <h2 className="display-2">Pornim de la buget</h2>
             <p className="mt-4 max-w-[46ch] text-lg">
               Ne spui la ce îl folosești și cât vrei să cheltui. Primești o listă de piese, cu
               motivul pentru fiecare, și decizi tu ce rămâne.
@@ -74,13 +76,13 @@ export default function AssemblyPage() {
           <h2 id="verificari-titlu" className="display-2">
             Ce verificăm înainte să cumperi
           </h2>
-          <dl className="border-t-2 border-ink">
+          <dl className="border-t border-grey-400">
             {checks.map(([term, description]) => (
               <div
                 key={term}
                 className="grid gap-x-6 gap-y-1 border-b border-grey-400 py-4 sm:grid-cols-[14rem_1fr]"
               >
-                <dt className="font-extrabold">{term}</dt>
+                <dt className="font-bold">{term}</dt>
                 <dd>{description}</dd>
               </div>
             ))}

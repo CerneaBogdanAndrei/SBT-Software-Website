@@ -47,7 +47,6 @@ export default function ContactPage() {
   return (
     <SitePage page="contact" schemas={[localBusinessSchema()]}>
       <PageHero
-        tone="paper"
         title="Spune-ne ce ai nevoie"
         lead={
           <p>

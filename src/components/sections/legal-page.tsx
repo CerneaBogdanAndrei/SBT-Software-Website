@@ -7,7 +7,7 @@ import { formatDate } from "@/lib/format-date";
 export function LegalPage({ id }: { id: PageId }) {
   const document = getLegalDocument(id);
   return (
-    <SitePage page={id}>
+    <SitePage page={id} breadcrumbTone="light">
       <article className="container-site pt-8 pb-20 lg:pt-14">
         <h1 className="display-2">{pages[id].name}</h1>
         <p className="mt-4 text-grey-700">

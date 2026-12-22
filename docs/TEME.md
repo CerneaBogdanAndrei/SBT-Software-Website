@@ -28,6 +28,8 @@ Nu este nevoie de migrare.
 - Serverul ține tema în memorie 30 de secunde. Dacă baza de date nu răspunde, rămâne ultima temă citită sau cea implicită.
 - Efectele se încarcă numai când sunt pornite și nu apar la ofertă, contact, prețuri și paginile legale.
 
+- În tema întunecată, culorile sezoniere nu se aplică. Ghirlanda, decorul și efectele rămân.
+
 ## Revenire fără administrare
 
 ```sql

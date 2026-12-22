@@ -12,6 +12,9 @@ import { company } from "@/config/company";
 import { pages } from "@/config/pages";
 import { pricing } from "@/config/pricing";
 import { websiteFaq } from "@/content/website-faq";
+import { SitePreview } from "@/components/home/site-preview";
+import { CheckList } from "@/components/ui/check-list";
+import { Keep } from "@/components/ui/keep-hyphens";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/structured-data";
@@ -45,6 +48,7 @@ export default function WebsitesPage() {
       schemas={[serviceSchema("site", { type: "Creare site web", areas: company.onSiteAreas })]}
     >
       <PageHero
+        visual={<SitePreview trade="salon" name="Numele firmei tale" />}
         title="Clienții te caută pe internet. Fă-i să te găsească."
         lead={
           <p>
@@ -65,20 +69,22 @@ export default function WebsitesPage() {
         <h2 id="inclus-titlu" className="display-2">
           Ce primești
         </h2>
-        <dl className="mt-8 grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-10 lg:mt-12">
+        <dl className="mt-8 grid border-t border-grey-400 sm:grid-cols-2 sm:gap-x-14 lg:mt-12">
           {included.map(([term, description]) => (
             <div
               key={term}
               className="grid grid-cols-[7.5rem_1fr] gap-4 border-b border-grey-400 py-5"
             >
-              <dt className="font-extrabold">{term}</dt>
-              <dd>{description}</dd>
+              <dt className="font-bold">{term}</dt>
+              <dd>
+                <Keep>{description}</Keep>
+              </dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section aria-labelledby="necesar-titlu" className="border-y-2 border-ink bg-grey-100">
+      <section aria-labelledby="necesar-titlu" className="bg-grey-100">
         <div className="container-site grid gap-8 section-y lg:grid-cols-2 lg:gap-14">
           <div>
             <h2 id="necesar-titlu" className="display-2">
@@ -88,13 +94,7 @@ export default function WebsitesPage() {
               Dacă îți lipsește ceva din listă, începem oricum și rezolvăm pe parcurs.
             </p>
           </div>
-          <ul className="border-t-2 border-ink">
-            {needed.map((item) => (
-              <li key={item} className="border-b border-grey-400 py-4 text-lg font-semibold">
-                {item}
-              </li>
-            ))}
-          </ul>
+          <CheckList items={needed} />
         </div>
       </section>
 
@@ -110,6 +110,7 @@ export default function WebsitesPage() {
       </section>
 
       <Steps
+        tone="soft"
         heading="De la discuție la site publicat"
         intro={
           pricing.websiteDuration
@@ -133,10 +134,10 @@ export default function WebsitesPage() {
         ]}
       />
 
-      <section aria-labelledby="proprietate-titlu" className="border-b-2 border-ink bg-accent">
+      <section aria-labelledby="proprietate-titlu" className="on-ink bg-brand text-paper">
         <div className="container-site grid gap-6 section-y lg:grid-cols-[5fr_4fr] lg:items-end lg:gap-14">
-          <h2 id="proprietate-titlu" className="display-1 text-[clamp(2rem,1rem+4.4vw,4.5rem)]">
-            Site-ul este al tău, nu închiriat
+          <h2 id="proprietate-titlu" className="display-1">
+            <Keep>Site-ul este al tău, nu închiriat</Keep>
           </h2>
           <p className="max-w-[48ch] text-lg">
             După plata integrală, domeniul, conținutul și codul aparțin firmei tale. Dacă vrei să

@@ -115,3 +115,33 @@ test.describe("without JavaScript", () => {
     expect(await page.content()).toMatch(/<noscript>.*Formularul are nevoie de JavaScript/s);
   });
 });
+
+test("dark mode follows the device and keeps the visitor's choice", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
+  const mode = () => page.evaluate(() => document.documentElement.dataset.mode);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  expect(await mode()).toBe("dark");
+  await page.getByRole("button", { name: "Pornește tema luminoasă" }).click();
+  expect(await mode()).toBe("light");
+  await page.goto("/contact");
+  expect(await mode()).toBe("light");
+  await expect(page.getByRole("button", { name: "Pornește tema întunecată" })).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test("footer shows the consumer protection links on every page", async ({ page }) => {
+  for (const path of ["/", "/contact", "/cookies"]) {
+    await page.goto(path);
+    const footer = page.getByRole("contentinfo");
+    const banner = footer.getByRole("img", { name: /soluționarea alternativă/ });
+    await expect(footer.locator('a[href="https://reclamatiisal.anpc.ro"]')).toBeVisible();
+    await expect(footer.locator('a[href="https://www.anpc.ro"]')).toBeVisible();
+    await expect
+      .poll(() => banner.evaluate((image: HTMLImageElement) => image.naturalWidth))
+      .toBe(201);
+  }
+});

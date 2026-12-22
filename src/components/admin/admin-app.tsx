@@ -98,14 +98,14 @@ export function AdminApp() {
           </Button>
         </div>
       </div>
-      <nav aria-label="Secțiuni" className="mt-8 flex flex-wrap border-b-2 border-ink">
+      <nav aria-label="Secțiuni" className="mt-8 flex flex-wrap border-b border-grey-400">
         {visibleTabs.map((item) => (
           <button
             key={item.id}
             type="button"
             aria-current={tab === item.id ? "page" : undefined}
             onClick={() => openTab(item.id)}
-            className="min-h-12 px-4 font-bold hover:bg-accent aria-[current=page]:bg-ink aria-[current=page]:text-paper"
+            className="min-h-12 px-4 font-bold hover:bg-accent aria-[current=page]:shadow-[inset_0_-3px_0_var(--color-brand)]"
           >
             {item.label}
           </button>

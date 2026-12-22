@@ -125,7 +125,7 @@ export function SiteCheckForm({ auditHref }: { auditHref: string }) {
       </form>
       <div role="alert" className="empty:hidden">
         {failure ? (
-          <p className="mt-5 border-2 border-error bg-error-soft p-4 font-bold text-error">
+          <p className="mt-5 rounded-md border border-error bg-error-soft p-4 font-bold text-error">
             {failure}
           </p>
         ) : null}
@@ -147,7 +147,7 @@ function Report({
   const passed = report.checks.filter((check) => check.status === "pass").length;
   const statusOf = new Map(report.checks.map((check) => [check.id, check.status]));
   return (
-    <section aria-labelledby="raport-titlu" className="mt-12 border-t-4 border-ink pt-8">
+    <section aria-labelledby="raport-titlu" className="mt-12 border-t border-grey-400 pt-8">
       <h2
         id="raport-titlu"
         ref={headingRef}
@@ -160,9 +160,9 @@ function Report({
         {passed} din {report.checks.length} verificări sunt în regulă.
       </p>
       {report.priorities.length > 0 ? (
-        <div className="mt-8 bg-accent p-6 sm:p-8">
+        <div className="mt-8 rounded-lg bg-accent p-6 sm:p-8">
           <h3 className="display-3">Începe cu acestea</h3>
-          <ol className="mt-4 list-decimal space-y-4 pl-6 marker:font-black">
+          <ol className="mt-4 list-decimal space-y-4 pl-6 marker:font-bold">
             {report.priorities.map((id) => (
               <li key={id} className="pl-2">
                 <strong className="block">{checkTexts[id].label}</strong>
@@ -173,14 +173,14 @@ function Report({
         </div>
       ) : null}
       <h3 className="mt-10 display-3">Toate verificările</h3>
-      <ul className="mt-4 border-b-2 border-ink">
+      <ul className="mt-4 border-b border-grey-400">
         {report.checks.map((check) => (
           <li
             key={check.id}
-            className="grid gap-x-6 gap-y-2 border-t-2 border-ink py-4 sm:grid-cols-[9.5rem_1fr]"
+            className="grid gap-x-6 gap-y-2 border-t border-grey-400 py-4 sm:grid-cols-[9.5rem_1fr]"
           >
             <span
-              className={`self-start justify-self-start px-2.5 py-1 text-sm font-bold ${statusClasses[check.status]}`}
+              className={`self-start justify-self-start rounded-sm px-2.5 py-1 text-sm font-bold ${statusClasses[check.status]}`}
             >
               {statusLabels[check.status]}
             </span>
@@ -196,7 +196,7 @@ function Report({
           </li>
         ))}
       </ul>
-      <div className="on-ink mt-10 bg-ink p-6 text-paper sm:p-8">
+      <div className="on-ink mt-10 rounded-lg bg-brand p-6 text-paper sm:p-8">
         <h3 className="display-3">Vrei să știi și restul?</h3>
         <p className="mt-2 max-w-[56ch]">
           Verificarea automată vede o singură pagină. Auditul complet arată ce caută clienții tăi,

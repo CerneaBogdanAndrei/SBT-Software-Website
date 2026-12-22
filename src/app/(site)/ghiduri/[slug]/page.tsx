@@ -10,6 +10,7 @@ import type { ServiceId } from "@/config/services";
 import { getGuides, type Guide } from "@/lib/content/collections";
 import { MdxContent } from "@/lib/content/render-mdx";
 import { formatDate } from "@/lib/format-date";
+import { Keep } from "@/components/ui/keep-hyphens";
 import { quoteHref } from "@/lib/quote-link";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { articleSchema } from "@/lib/seo/structured-data";
@@ -75,12 +76,14 @@ export default async function GuidePage({ params }: Props) {
       ]}
     >
       <article>
-        <header className="border-y-2 border-ink bg-accent">
+        <header className="bg-accent">
           <div className="container-site py-10 lg:py-16">
-            <h1 className="max-w-[20ch] display-1 text-[clamp(2rem,1rem+4vw,4rem)]">
-              {guide.title}
+            <h1 className="max-w-[22ch] display-1">
+              <Keep>{guide.title}</Keep>
             </h1>
-            <p className="mt-6 max-w-[60ch] text-lg sm:text-xl">{guide.summary}</p>
+            <p className="mt-6 max-w-[60ch] text-lg sm:text-xl">
+              <Keep>{guide.summary}</Keep>
+            </p>
             <p className="mt-6 text-sm font-semibold">
               {author ?? `Echipa ${brand.name}`} · Publicat la{" "}
               <time dateTime={guide.publishedAt}>{formatDate(guide.publishedAt)}</time>
@@ -97,7 +100,7 @@ export default async function GuidePage({ params }: Props) {
         <div className="container-site grid grid-cols-[minmax(0,1fr)] gap-12 py-12 lg:grid-cols-[minmax(0,68ch)_1fr] lg:gap-20 lg:py-16">
           <MdxContent source={guide.body} />
           <aside aria-label="Mai departe" className="lg:sticky lg:top-28 lg:self-start">
-            <div className="border-2 border-ink p-6">
+            <div className="rounded-lg bg-accent p-6">
               <p className="display-3">{pages[servicePage].name}</p>
               <p className="mt-2">Te putem ajuta noi. Spune-ne care e situația.</p>
               <ButtonLink href={quoteHref(servicePage)} className="mt-5 w-full">

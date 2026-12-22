@@ -6,6 +6,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { PriceTable, StartingPrice } from "@/components/ui/price";
 import { pages, type PageId } from "@/config/pages";
 import { pricing, type Money } from "@/config/pricing";
+import { QuoteDocument } from "@/components/demo/quote-document";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -48,7 +49,7 @@ export default function PricingPage() {
   return (
     <SitePage page="preturi">
       <PageHero
-        tone="paper"
+        visual={<QuoteDocument />}
         title="Prețul îl afli înainte să începem"
         lead={
           <p>
@@ -56,20 +57,16 @@ export default function PricingPage() {
             întâi costul și decizi tu.
           </p>
         }
-        actions={
-          <ButtonLink href={quoteHref("preturi")} tone="accent">
-            Cere ofertă
-          </ButtonLink>
-        }
+        actions={<ButtonLink href={quoteHref("preturi")}>Cere ofertă</ButtonLink>}
       />
 
       <section aria-labelledby="servicii-preturi" className="container-site section-y">
         <h2 id="servicii-preturi" className="display-2">
           Ce intră în preț și ce îl schimbă
         </h2>
-        <table className="mt-8 block w-full border-2 border-ink text-left md:table md:border-collapse lg:mt-12">
+        <table className="mt-8 block w-full border-y border-grey-400 text-left md:table md:border-collapse lg:mt-12">
           <thead className="sr-only md:not-sr-only md:table-header-group">
-            <tr className="md:bg-ink md:text-paper">
+            <tr className="md:bg-accent">
               <th scope="col" className="p-4">
                 Serviciu
               </th>
@@ -88,7 +85,7 @@ export default function PricingPage() {
             {rows.map((row) => (
               <tr
                 key={row.page}
-                className="block border-t-2 border-ink p-5 first:border-t-0 md:table-row md:p-0"
+                className="block border-t border-grey-400 py-5 first:border-t-0 md:table-row md:p-0"
               >
                 <th scope="row" className="block md:table-cell md:p-4 md:align-top">
                   <Link
@@ -104,7 +101,7 @@ export default function PricingPage() {
                   ) : (
                     <Link
                       href={quoteHref(row.page)}
-                      className="inline-flex min-h-11 items-center bg-accent px-3"
+                      className="inline-flex min-h-11 items-center rounded-md bg-accent px-3"
                     >
                       <StartingPrice money={null} />
                     </Link>
@@ -121,14 +118,12 @@ export default function PricingPage() {
         </table>
       </section>
 
-      <section aria-labelledby="pachete-site" className="border-t-2 border-ink bg-grey-100">
+      <section aria-labelledby="pachete-site" className="bg-grey-100">
         <div className="container-site section-y">
           <h2 id="pachete-site" className="mb-8 display-2 lg:mb-12">
             Pachete pentru site-uri
           </h2>
-          <div className="bg-paper">
-            <PriceTable packages={pricing.websitePackages} />
-          </div>
+          <PriceTable packages={pricing.websitePackages} />
         </div>
       </section>
 

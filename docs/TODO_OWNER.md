@@ -11,7 +11,7 @@
 - [ ] Dacă primiți clienți la o adresă sau mergeți voi după echipamente: `acceptsVisits`, `visitAddress`
 - [ ] Confirmarea păstrării cererilor timp de 12 luni: `leadRetentionMonths`
 - [ ] Verificarea juridică a celor patru documente din `src/content/legal`, apoi `legalReview: aprobat`
-- [ ] Verificarea obligațiilor ANPC și SAL în vigoare, inclusiv pictograma de 250 x 50 px
+- [ ] Verificarea obligațiilor ANPC și SAL în vigoare, inclusiv pictograma din subsol: fișierul oficial are 201 x 50 px, sursele citite cer 250 x 50 px
 - [ ] Acces SMTP, Turnstile și găzduire, numai prin variabile de mediu (`.env.example`)
 
 ## Confirmați că este adevărat

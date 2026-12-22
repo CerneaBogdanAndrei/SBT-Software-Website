@@ -1,45 +1,42 @@
+import { Keep } from "@/components/ui/keep-hyphens";
+
 export type Step = { title: string; text: string };
 
 export function Steps({
   heading,
   intro,
   steps,
-  tone = "ink",
+  tone = "soft",
 }: {
   heading: string;
   intro?: string;
   steps: Step[];
-  tone?: "ink" | "paper";
+  tone?: "soft" | "paper";
 }) {
-  const ink = tone === "ink";
   return (
-    <section aria-label={heading} className={ink ? "on-ink bg-ink text-paper" : "bg-paper"}>
+    <section aria-label={heading} className={tone === "soft" ? "bg-grey-100" : "bg-paper"}>
       <div className="container-site section-y">
-        <div className="grid gap-4 lg:grid-cols-2 lg:items-end">
-          <h2 className="display-2">{heading}</h2>
-          {intro ? (
-            <p className={`max-w-[52ch] text-lg ${ink ? "text-grey-200" : "text-grey-700"}`}>
-              {intro}
-            </p>
-          ) : null}
+        <div className="grid gap-x-14 gap-y-4 lg:grid-cols-2 lg:items-end">
+          <h2 className="max-w-[20ch] display-2">{heading}</h2>
+          {intro ? <p className="max-w-[52ch] text-lg text-grey-700">{intro}</p> : null}
         </div>
-        <ol
-          className={`mt-10 grid lg:mt-14 lg:auto-cols-fr lg:grid-flow-col ${ink ? "border-accent" : "border-brand"} border-t-2`}
-        >
+        <ol className="mt-10 grid lg:mt-14 lg:auto-cols-fr lg:grid-flow-col">
           {steps.map((step, index) => (
             <li
               key={step.title}
-              className={`grid grid-cols-[3.5rem_1fr] gap-x-4 border-b py-6 lg:block lg:border-b-0 lg:border-l lg:px-6 lg:py-8 lg:first:border-l-0 lg:first:pl-0 ${ink ? "border-grey-700" : "border-grey-400"}`}
+              className="relative grid grid-cols-[2.75rem_1fr] gap-x-5 pb-9 before:absolute before:top-11 before:bottom-0 before:left-[1.3125rem] before:w-0.5 before:bg-brand last:pb-0 last:before:hidden lg:block lg:pr-6 lg:pb-0 lg:before:top-[1.3125rem] lg:before:right-0 lg:before:bottom-auto lg:before:left-11 lg:before:h-0.5 lg:before:w-auto"
             >
               <span
                 aria-hidden="true"
-                className={`font-display text-5xl leading-none font-bold lg:text-7xl ${ink ? "text-accent" : "text-brand"}`}
+                className="relative grid size-11 place-items-center rounded-full bg-brand font-display text-xl font-bold text-paper"
               >
                 {index + 1}
               </span>
-              <div className="lg:mt-6">
+              <div className="pt-1.5 lg:pt-5">
                 <h3 className="display-3">{step.title}</h3>
-                <p className={`mt-2 ${ink ? "text-grey-200" : "text-grey-700"}`}>{step.text}</p>
+                <p className="mt-1 text-grey-700">
+                  <Keep>{step.text}</Keep>
+                </p>
               </div>
             </li>
           ))}

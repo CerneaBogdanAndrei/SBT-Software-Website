@@ -2,11 +2,13 @@ import { cloneElement, Fragment, isValidElement, type ReactElement, type ReactNo
 
 const hyphenated = /(\S*[^\s-]-[^\s-]\S*)/;
 
+const longestKeptWord = 22;
+
 export function keepHyphens(node: ReactNode): ReactNode {
   if (typeof node === "string") {
     if (!hyphenated.test(node)) return node;
     return node.split(hyphenated).map((part, index) =>
-      index % 2 === 1 ? (
+      index % 2 === 1 && part.length <= longestKeptWord ? (
         <span key={index} className="whitespace-nowrap">
           {part}
         </span>

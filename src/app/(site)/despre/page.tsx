@@ -46,19 +46,19 @@ export default function AboutPage() {
 
       <Team heading="Cine suntem" />
 
-      <section aria-labelledby="decizii-titlu" className="on-ink bg-ink text-paper">
+      <section aria-labelledby="decizii-titlu" className="on-ink bg-brand text-paper">
         <div className="container-site grid gap-8 section-y lg:grid-cols-[1fr_1.4fr] lg:gap-14">
           <h2 id="decizii-titlu" className="display-2">
             Cum ajunge o decizie la tine
           </h2>
-          <ul className="border-t-2 border-accent text-lg">
-            <li className="border-b border-grey-700 py-5">
+          <ul className="border-t border-accent/50 text-lg">
+            <li className="border-b border-accent/50 py-5">
               Un singur partener răspunde de proiectul tău, de la prima discuție până la predare.
             </li>
-            <li className="border-b border-grey-700 py-5">
+            <li className="border-b border-accent/50 py-5">
               Prețul și termenul le stabilim împreună, toți trei, înainte să primești oferta.
             </li>
-            <li className="border-b border-grey-700 py-5">
+            <li className="border-b border-accent/50 py-5">
               Când apare o schimbare care costă, primești suma în scris și decizi tu dacă mergem mai
               departe.
             </li>
@@ -70,7 +70,7 @@ export default function AboutPage() {
         <h2 id="ce-facem-titlu" className="display-2">
           Ce facem
         </h2>
-        <ul className="mt-8 grid border-t-2 border-ink sm:grid-cols-2 sm:gap-x-10 lg:mt-12">
+        <ul className="mt-8 grid border-t border-grey-400 sm:grid-cols-2 sm:gap-x-10 lg:mt-12">
           {work.map((item) => (
             <li key={item.page} className="border-b border-grey-400 py-5">
               <Link

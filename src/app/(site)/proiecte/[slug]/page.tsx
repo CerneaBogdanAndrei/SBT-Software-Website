@@ -53,18 +53,18 @@ export default async function ProjectPage({ params }: Props) {
         }
       />
       <div className="container-site section-y">
-        <dl className="border-t-2 border-ink">
+        <dl className="border-t border-grey-400">
           {facts.map(([term, text]) => (
             <div
               key={term}
-              className="grid gap-3 border-b-2 border-ink py-8 lg:grid-cols-[1fr_2fr] lg:gap-14"
+              className="grid gap-3 border-b border-grey-400 py-8 lg:grid-cols-[1fr_2fr] lg:gap-14"
             >
               <dt className="display-3">{term}</dt>
               <dd className="max-w-[60ch] text-lg">{text}</dd>
             </div>
           ))}
           {project.result ? (
-            <div className="grid gap-3 border-b-2 border-ink py-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
+            <div className="grid gap-3 border-b border-grey-400 py-8 lg:grid-cols-[1fr_2fr] lg:gap-14">
               <dt className="display-3">Rezultatul</dt>
               <dd className="max-w-[60ch] text-lg">
                 {project.result.text}
@@ -85,7 +85,7 @@ export default async function ProjectPage({ params }: Props) {
                   height={shot.height}
                   alt={shot.alt}
                   sizes="(min-width: 768px) 50vw, 100vw"
-                  className="h-auto w-full border-2 border-ink"
+                  className="h-auto w-full rounded-lg border border-grey-400"
                 />
               </li>
             ))}

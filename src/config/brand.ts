@@ -7,7 +7,14 @@ export type Brand = {
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
-  colors: { accent: string; brand: string; ink: string; mark: string; paper: string };
+  colors: {
+    accent: string;
+    brand: string;
+    ink: string;
+    mark: string;
+    night: string;
+    paper: string;
+  };
 };
 
 const ownerBrand: Brand = {
@@ -22,6 +29,7 @@ const ownerBrand: Brand = {
     brand: "#00684A",
     ink: "#08312A",
     mark: "#FF7FB0",
+    night: "#0d1f1b",
     paper: "#FFFFFF",
   },
 };

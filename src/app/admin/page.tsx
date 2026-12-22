@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function AdminPage() {
   return (
     <div className="admin-shell min-h-dvh">
-      <header className="border-b-2 border-ink">
+      <header className="border-b border-grey-200">
         <div className="container-site flex min-h-16 items-center">
           <Link href="/" prefetch={false} className="inline-flex min-h-11 items-center">
             <Wordmark />

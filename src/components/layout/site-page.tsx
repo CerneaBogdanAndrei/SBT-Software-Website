@@ -26,7 +26,7 @@ export function SitePage({
   children,
   schemas = [],
   trail = [],
-  breadcrumbTone = "light",
+  breadcrumbTone = "accent",
 }: {
   page: PageId;
   children: ReactNode;
@@ -44,7 +44,7 @@ export function SitePage({
         {children}
       </main>
       <Footer page={page} />
-      <StickyActionBar page={page} />
+      {page === "contact" ? null : <StickyActionBar page={page} />}
       {quietPages.has(page) ? null : <ThemeEffects />}
       <AnalyticsScript />
       {nodes.length > 0 ? <JsonLd nodes={nodes} /> : null}

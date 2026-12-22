@@ -1,6 +1,6 @@
 import { formatMoney, missingPriceLabel, type Money, type PricePackage } from "@/config/pricing";
 import { offerHref } from "@/lib/quote-link";
-import { Icon } from "./icon";
+import { Keep } from "./keep-hyphens";
 
 export function StartingPrice({ money }: { money: Money | null }) {
   return money ? <>de la {formatMoney(money)}</> : <>{missingPriceLabel}</>;
@@ -8,37 +8,31 @@ export function StartingPrice({ money }: { money: Money | null }) {
 
 export function PriceTable({ packages }: { packages: PricePackage[] }) {
   return (
-    <ul className="grid border-2 border-ink lg:grid-cols-3">
+    <ul className="grid rounded-lg border border-grey-400 bg-paper lg:grid-cols-[1fr_1.15fr_1fr]">
       {packages.map((item, index) => (
         <li
           key={item.id}
-          className={`flex flex-col p-6 sm:p-8 ${index > 0 ? "border-t-2 border-ink lg:border-t-0 lg:border-l-2" : ""}`}
+          className={`flex min-w-0 flex-col p-6 sm:p-8 ${index > 0 ? "border-t border-grey-400 lg:border-t-0 lg:border-l" : ""}`}
         >
           <h3 className="display-3">{item.name}</h3>
-          <p className="mt-2 text-grey-700">{item.suitedFor}</p>
-          <ul className="mt-6 mb-8 space-y-2.5">
+          <p className="mt-1 text-grey-700">
+            <Keep>{item.suitedFor}</Keep>
+          </p>
+          <ul className="mt-5 mb-8 list-disc space-y-2 pl-5 marker:text-brand">
             {item.includes.map((line) => (
-              <li key={line} className="flex gap-3">
-                <span aria-hidden="true" className="mt-2.5 h-[3px] w-4 shrink-0 bg-ink" />
-                {line}
+              <li key={line}>
+                <Keep>{line}</Keep>
               </li>
             ))}
           </ul>
           <a
             href={offerHref(item.offerItem)}
-            className="group mt-auto flex min-h-14 items-center justify-between gap-3 border-t-2 border-ink pt-4 font-bold"
+            className="mt-auto flex min-h-12 flex-wrap items-center justify-between gap-x-3 rounded-md border-2 border-brand px-4 py-2 font-bold transition-colors duration-150 hover:bg-brand hover:text-paper"
           >
-            <span>
-              <span className="text-xl">
-                <StartingPrice money={item.startingPrice} />
-              </span>
-              {item.startingPrice ? (
-                <span className="block text-sm font-normal text-grey-700">{item.billing}</span>
-              ) : null}
-            </span>
-            <span className="grid size-11 place-items-center bg-accent transition-transform duration-200 ease-sign group-hover:translate-x-1">
-              <Icon name="arrow" />
-            </span>
+            <StartingPrice money={item.startingPrice} />
+            {item.startingPrice ? (
+              <span className="text-sm font-normal">{item.billing}</span>
+            ) : null}
           </a>
         </li>
       ))}

@@ -2,6 +2,7 @@ import { findSiteTheme, type SiteTheme, type ThemeColors } from "@/config/themes
 import type { ThemeState } from "./state";
 
 const root = "html:not(:has(.admin-shell))";
+const lightRoot = `${root}:not([data-mode=dark])`;
 
 const accentSurfaces = [
   ".bg-accent",
@@ -15,14 +16,16 @@ const responsiveSurfaces = [
   { width: "64rem", selector: ".lg\\:bg-accent" },
 ];
 
-function rule(selectors: string[], declarations: Record<string, string>): string {
+function rule(selectors: string[], declarations: Record<string, string>, scope = root): string {
   const body = Object.entries(declarations)
     .map(([name, value]) => `${name}:${value}`)
     .join(";");
-  return `${selectors.map((selector) => `${root} ${selector}`.trim()).join(",")}{${body}}`;
+  return `${selectors.map((selector) => `${scope} ${selector}`.trim()).join(",")}{${body}}`;
 }
 
 function colorRules(colors: ThemeColors): string {
+  const lightRule = (selectors: string[], declarations: Record<string, string>) =>
+    rule(selectors, declarations, lightRoot);
   const onAccent = {
     "--color-ink": colors.onAccent,
     "--color-ink-soft": colors.onAccent,
@@ -36,7 +39,7 @@ function colorRules(colors: ThemeColors): string {
   const within = (outer: string[], inner: string[]) =>
     outer.flatMap((parent) => inner.map((child) => `${parent} ${child}`));
   return [
-    rule([""], {
+    lightRule([""], {
       "--color-accent": colors.accent,
       "--color-accent-deep": colors.accentDeep,
       "--color-ink": colors.ink,
@@ -44,16 +47,16 @@ function colorRules(colors: ThemeColors): string {
       "--color-brand": colors.ink,
       "--color-brand-deep": colors.inkSoft,
     }),
-    rule(["::selection"], { background: colors.ink, color: "#FFFFFF" }),
-    rule(accentSurfaces, onAccent),
+    lightRule(["::selection"], { background: colors.ink, color: "#FFFFFF" }),
+    lightRule(accentSurfaces, onAccent),
     ...responsiveSurfaces.map(
-      ({ width, selector }) => `@media (min-width:${width}){${rule([selector], onAccent)}}`,
+      ({ width, selector }) => `@media (min-width:${width}){${lightRule([selector], onAccent)}}`,
     ),
-    rule(dark, {
+    lightRule(dark, {
       "--color-accent": colors.accentOnInk,
       "--color-accent-deep": colors.accentOnInkDeep,
     }),
-    rule(within(dark, accentSurfaces), {
+    lightRule(within(dark, accentSurfaces), {
       "--color-ink": colors.ink,
       "--color-ink-soft": colors.inkSoft,
       "--color-brand": colors.ink,
@@ -61,12 +64,12 @@ function colorRules(colors: ThemeColors): string {
       "--color-paper": "#FFFFFF",
       color: colors.ink,
     }),
-    rule(within(accentSurfaces, [".bg-ink"]), {
+    lightRule(within(accentSurfaces, [".bg-ink"]), {
       "--color-accent": colors.accent,
       "--color-accent-deep": colors.accentDeep,
     }),
-    rule([".bg-accent:focus-visible"], { "outline-color": colors.ink }),
-    rule(within(dark, [".bg-accent:focus-visible"]), { "outline-color": colors.accentOnInk }),
+    lightRule([".bg-accent:focus-visible"], { "outline-color": colors.ink }),
+    lightRule(within(dark, [".bg-accent:focus-visible"]), { "outline-color": colors.accentOnInk }),
   ].join("\n");
 }
 

@@ -8,6 +8,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { CallButton } from "@/components/ui/contact-buttons";
 import { pages } from "@/config/pages";
 import { softwareFaq } from "@/content/software-faq";
+import { OrdersWindow } from "@/components/demo/orders-window";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/structured-data";
@@ -47,7 +48,7 @@ export default function SoftwarePage() {
       schemas={[serviceSchema("software", { type: "Dezvoltare software la comandă" })]}
     >
       <PageHero
-        tone="paper"
+        visual={<OrdersWindow />}
         title="Când fișierul Excel nu mai face față"
         lead={
           <p>
@@ -57,9 +58,7 @@ export default function SoftwarePage() {
         }
         actions={
           <>
-            <ButtonLink href={quoteHref("software")} tone="accent">
-              Cere ofertă
-            </ButtonLink>
+            <ButtonLink href={quoteHref("software")}>Cere ofertă</ButtonLink>
             <CallButton page="software" service="software" tone="outline" />
           </>
         }
@@ -69,29 +68,27 @@ export default function SoftwarePage() {
         <h2 id="probleme-titlu" className="display-2">
           Recunoști ceva de aici?
         </h2>
-        <ul className="mt-8 border-b-2 border-ink lg:mt-12">
+        <ul className="mt-8 grid gap-5 lg:mt-12">
           {problems.map((item) => (
             <li
               key={item.problem}
-              className="grid gap-3 border-t-2 border-ink lg:grid-cols-2 lg:gap-0"
+              className="grid overflow-hidden rounded-lg border border-grey-400 lg:grid-cols-2"
             >
-              <h3 className="pt-6 display-3 lg:py-7 lg:pr-10">{item.problem}</h3>
-              <p className="pb-6 text-lg lg:border-l-2 lg:border-ink lg:bg-accent lg:px-8 lg:py-7">
-                {item.answer}
-              </p>
+              <h3 className="p-5 display-3 sm:p-7">{item.problem}</h3>
+              <p className="bg-accent p-5 text-lg sm:p-7">{item.answer}</p>
             </li>
           ))}
         </ul>
       </section>
 
-      <section aria-labelledby="construim-titlu" className="on-ink bg-ink text-paper">
+      <section aria-labelledby="construim-titlu" className="on-ink bg-brand text-paper">
         <div className="container-site grid gap-8 section-y lg:grid-cols-[1fr_2fr] lg:gap-14">
           <h2 id="construim-titlu" className="display-2">
             Ce construim
           </h2>
           <dl className="grid gap-x-10 sm:grid-cols-2">
             {outputs.map(([term, description]) => (
-              <div key={term} className="border-t-2 border-accent py-5">
+              <div key={term} className="border-t border-accent/50 py-5">
                 <dt className="display-3 text-accent">{term}</dt>
                 <dd className="mt-2 text-lg text-grey-200">{description}</dd>
               </div>
@@ -124,11 +121,8 @@ export default function SoftwarePage() {
         ]}
       />
 
-      <section
-        aria-label="Cod, întreținere și tehnologii"
-        className="border-y-2 border-ink bg-grey-100"
-      >
-        <div className="container-site grid divide-y-2 divide-ink lg:grid-cols-3 lg:divide-x-2 lg:divide-y-0">
+      <section aria-label="Cod, întreținere și tehnologii" className="bg-grey-100">
+        <div className="container-site grid divide-y divide-grey-400 lg:grid-cols-[1.2fr_1fr_1fr] lg:divide-x lg:divide-y-0">
           <div className="py-10 lg:py-16 lg:pr-8">
             <h2 className="display-3">Codul îți aparține</h2>
             <p className="mt-3">

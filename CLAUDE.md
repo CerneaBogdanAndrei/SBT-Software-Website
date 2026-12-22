@@ -62,6 +62,7 @@ Direction "Live preview". It must read as a software company. Reasons are in `do
 - Examples come from tech, shops, salons or offices. Never cars or car repair: visitors read "service" as car service.
 - Each home section has its own composition. No repeated card grids, no small caps labels, no arrows after links.
 - Never yellow with black, Archivo, expanded heavy type, thick black rules, hazard, steel or port references. A test fails otherwise.
+- Dark mode: tokens under `html[data-mode="dark"]` in `globals.css`, choice in `src/lib/color-mode.ts`. Check every new section in both modes. `.demo` windows and `/admin` stay light.
 - Motion is CSS only: one entrance on the hero, then only as a response to the visitor.
 - Wrap text with hyphenated words in `Keep`, so "site-ul" never breaks.
 

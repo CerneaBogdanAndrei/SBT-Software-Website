@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { CallButton, WhatsAppButton } from "@/components/ui/contact-buttons";
 import { Icon } from "@/components/ui/icon";
 import { offerHrefFrom } from "@/lib/quote-link";
+import { ModeToggle } from "./mode-toggle";
 import { Wordmark } from "./wordmark";
 
 const menuId = "meniu-mobil";
@@ -34,6 +35,7 @@ export function Header({ current }: { current: PageId | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
+          <ModeToggle />
           <ButtonLink href={offerHrefFrom(current)} className="hidden! sm:inline-flex!">
             Cere ofertă
           </ButtonLink>
@@ -42,7 +44,7 @@ export function Header({ current }: { current: PageId | null }) {
             popoverTarget={menuId}
             className="inline-flex min-h-12 items-center gap-2 rounded-md border border-grey-500 px-3.5 font-bold transition-colors duration-150 hover:bg-accent lg:hidden"
           >
-            <Icon name="menu" className="size-5 max-[22rem]:hidden" />
+            <Icon name="menu" className="size-5 max-[26rem]:hidden" />
             Meniu
           </button>
         </div>

@@ -11,6 +11,7 @@ import { CallButton } from "@/components/ui/contact-buttons";
 import { pages } from "@/config/pages";
 import { storeAppScreenshots } from "@/config/store-app";
 import { storeAppFaq } from "@/content/store-app-faq";
+import { SalesWindow } from "@/components/demo/sales-window";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/structured-data";
@@ -24,6 +25,7 @@ export default function StoreAppPage() {
       schemas={[serviceSchema("gestiune", { type: "Program de gestiune" })]}
     >
       <PageHero
+        visual={<SalesWindow />}
         title="Stocurile și vânzările magazinului, într-un singur loc"
         lead={
           <p>
@@ -39,8 +41,8 @@ export default function StoreAppPage() {
         }
       />
 
-      <section aria-label="Ce ține programul" className="border-b-2 border-ink">
-        <div className="container-site grid divide-y-2 divide-ink lg:grid-cols-2 lg:divide-x-2 lg:divide-y-0">
+      <section aria-label="Ce ține programul">
+        <div className="container-site grid divide-y divide-grey-400 lg:grid-cols-2 lg:divide-x lg:divide-y-0">
           <div className="py-12 lg:py-20 lg:pr-14">
             <h2 className="display-2">Stocuri</h2>
             <p className="mt-4 max-w-[46ch] text-lg">

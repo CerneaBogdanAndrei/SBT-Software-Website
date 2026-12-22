@@ -9,6 +9,8 @@ import { ButtonLink } from "@/components/ui/button";
 import { pages } from "@/config/pages";
 import { formatMoney, pricing } from "@/config/pricing";
 import { seoFaq } from "@/content/seo-faq";
+import { AnswerWindow } from "@/components/demo/answer-window";
+import { CheckList } from "@/components/ui/check-list";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { serviceSchema } from "@/lib/seo/structured-data";
@@ -49,6 +51,7 @@ export default function SeoPage() {
   return (
     <SitePage page="seo" schemas={[serviceSchema("seo", { type: "Optimizare pentru căutare" })]}>
       <PageHero
+        visual={<AnswerWindow />}
         title="Să fii găsit în Google și în răspunsurile AI"
         lead={
           <p>
@@ -70,9 +73,9 @@ export default function SeoPage() {
         <h2 id="termeni-titlu" className="display-2">
           SEO, AEO, GEO: ce înseamnă fiecare
         </h2>
-        <table className="mt-8 block w-full border-2 border-ink text-left md:table md:border-collapse lg:mt-12">
+        <table className="mt-8 block w-full border-y border-grey-400 text-left md:table md:border-collapse lg:mt-12">
           <thead className="sr-only md:not-sr-only md:table-header-group">
-            <tr className="md:bg-ink md:text-paper">
+            <tr className="md:bg-accent">
               <th scope="col" className="p-4">
                 Termen
               </th>
@@ -91,11 +94,11 @@ export default function SeoPage() {
             {terms.map((row) => (
               <tr
                 key={row.term}
-                className="block border-t-2 border-ink p-5 first:border-t-0 md:table-row md:p-0"
+                className="block border-t border-grey-400 py-5 first:border-t-0 md:table-row md:p-0"
               >
                 <th
                   scope="row"
-                  className="block pb-2 display-2 md:table-cell md:bg-accent md:p-4 md:align-top"
+                  className="block pb-2 display-2 text-brand md:table-cell md:p-4 md:align-top"
                 >
                   {row.term}
                 </th>
@@ -134,17 +137,11 @@ export default function SeoPage() {
           <h2 id="audit-titlu" className="display-2">
             Ce primești la audit
           </h2>
-          <ol className="border-t-2 border-ink">
-            {deliverables.map((item) => (
-              <li key={item} className="border-b border-grey-400 py-4 text-lg">
-                {item}
-              </li>
-            ))}
-          </ol>
+          <CheckList items={deliverables} />
         </div>
       </section>
 
-      <section aria-label="Ce măsurăm și ce nu garantăm" className="border-t-2 border-ink">
+      <section aria-label="Ce măsurăm și ce nu garantăm">
         <div className="grid lg:grid-cols-2">
           <div className="bg-grey-100 px-[clamp(1rem,4vw,2.5rem)] py-14 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
             <h2 className="display-2">Ce măsurăm</h2>
@@ -153,8 +150,8 @@ export default function SeoPage() {
               în Google vin la urmă, pentru că o poziție bună care nu aduce clienți nu te ajută.
             </p>
           </div>
-          <div className="on-ink bg-ink px-[clamp(1rem,4vw,2.5rem)] py-14 text-paper lg:py-20 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-14">
-            <h2 className="display-2 text-accent">Ce nu poate garanta nimeni</h2>
+          <div className="on-ink bg-brand px-[clamp(1rem,4vw,2.5rem)] py-14 text-paper lg:py-20 lg:pr-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pl-14">
+            <h2 className="display-2">Ce nu poate garanta nimeni</h2>
             <p className="mt-5 max-w-[46ch] text-lg">
               O anumită poziție în Google sau apariția într-un răspuns AI. Google, Microsoft și
               OpenAI decid ce afișează și schimbă regulile fără să anunțe. Noi îți spunem ce am

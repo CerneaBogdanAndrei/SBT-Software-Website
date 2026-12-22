@@ -178,7 +178,62 @@ details[open] > summary .accordion-mark::after {
   --color-brand: #00684a;
   --color-ink: #08312a;
   --color-paper: #ffffff;
+  --color-grey-100: #f0f8f4;
+  --color-grey-200: #d5e4dc;
+  --color-grey-400: #8aa49a;
+  --color-grey-500: #5c776d;
   --color-grey-700: #38564c;
+}
+
+@media screen {
+  html[data-mode="dark"]:not(:has(.admin-shell)) {
+    --color-accent: #12382f;
+    --color-accent-deep: #1b4b3f;
+    --color-brand: #6fd9ac;
+    --color-brand-deep: #97e6c5;
+    --color-ink: #e9f5ef;
+    --color-ink-soft: #c9ddd3;
+    --color-paper: #0d1f1b;
+    --color-grey-100: #122a25;
+    --color-grey-200: #274a41;
+    --color-grey-400: #56786d;
+    --color-grey-500: #7d9d92;
+    --color-grey-700: #b5ccc2;
+    --color-error: #ffa198;
+    --color-error-soft: #3a1815;
+    --color-success: #86e3bb;
+    --color-success-soft: #143c2f;
+    --shadow-window: 0 1.75rem 3rem -1.75rem rgb(0 0 0 / 0.7);
+    color-scheme: dark;
+  }
+
+  html[data-mode="dark"]:not(:has(.admin-shell)) .on-ink {
+    --color-accent: #d3f3e2;
+    --color-accent-deep: #b9e8d0;
+    --color-brand: #0e4d3c;
+    --color-ink: #071512;
+    --color-paper: #f1f8f4;
+    --color-grey-200: #d5e4dc;
+    --color-grey-700: #35594e;
+  }
+
+  html[data-mode="dark"]:not(:has(.admin-shell)) .on-ink .demo {
+    --color-ink: #08312a;
+    --color-brand: #00684a;
+  }
+}
+
+.hero-tool {
+  overflow-x: clip;
+}
+
+.mode-dark,
+html[data-mode="dark"] .mode-light {
+  display: none;
+}
+
+html[data-mode="dark"] .mode-dark {
+  display: block;
 }
 
 @media (scripting: none) {

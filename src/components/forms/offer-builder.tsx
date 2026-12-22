@@ -61,14 +61,14 @@ export function OfferBuilder({ contact, whatsapp, brandName }: OfferBuilderProps
               {clientTypes.map((type) => (
                 <label
                   key={type.id}
-                  className={`flex min-h-14 cursor-pointer items-center gap-3 border-2 border-ink px-4 py-3 font-bold ${clientType === type.id ? "bg-accent" : ""}`}
+                  className={`flex min-h-14 cursor-pointer items-center gap-3 rounded-md border border-grey-500 px-4 py-3 font-bold ${clientType === type.id ? "bg-accent" : ""}`}
                 >
                   <input
                     type="radio"
                     name="tip-client"
                     checked={clientType === type.id}
                     onChange={() => setClientType(type.id)}
-                    className="size-5 shrink-0 accent-ink"
+                    className="size-5 shrink-0 accent-brand"
                   />
                   {type.label}
                 </label>
@@ -80,7 +80,7 @@ export function OfferBuilder({ contact, whatsapp, brandName }: OfferBuilderProps
             {offerGroups.map((group) => (
               <fieldset key={group.id} className="mt-7">
                 <legend className="font-bold">{group.heading}</legend>
-                <div className="mt-3 border-2 border-ink">
+                <div className="mt-3 overflow-hidden rounded-lg border border-grey-500">
                   {group.items.map((item) => (
                     <ItemRow
                       key={item.id}
@@ -107,7 +107,7 @@ export function OfferBuilder({ contact, whatsapp, brandName }: OfferBuilderProps
       <section
         id={formAnchor}
         aria-labelledby={`${formAnchor}-titlu`}
-        className="no-print border-t-2 border-ink bg-grey-100"
+        className="no-print bg-grey-100"
       >
         <div className="relative container-site max-w-3xl! section-y">
           <h2 id={`${formAnchor}-titlu`} className="display-2">
@@ -117,7 +117,7 @@ export function OfferBuilder({ contact, whatsapp, brandName }: OfferBuilderProps
             Primești oferta în scris. Dacă ne lipsește ceva ca să calculăm, te sunăm.
           </p>
           <noscript>
-            <p className="mt-6 border-2 border-ink bg-paper p-4 font-semibold">
+            <p className="mt-6 rounded-md bg-paper p-4 font-semibold">
               Configuratorul are nevoie de JavaScript. Dacă este oprit, folosește datele de contact
               din josul paginii.
             </p>
@@ -163,13 +163,13 @@ function ItemRow({
 }) {
   return (
     <label
-      className={`grid cursor-pointer grid-cols-[auto_1fr] gap-x-4 border-b-2 border-ink p-4 last:border-b-0 sm:grid-cols-[auto_1fr_auto] sm:items-center ${selected ? "bg-accent" : ""}`}
+      className={`grid cursor-pointer grid-cols-[auto_1fr] gap-x-4 border-b border-grey-400 p-4 last:border-b-0 sm:grid-cols-[auto_1fr_auto] sm:items-center ${selected ? "bg-accent" : ""}`}
     >
       <input
         type="checkbox"
         checked={selected}
         onChange={onToggle}
-        className="mt-0.5 size-6 shrink-0 accent-ink sm:mt-0"
+        className="mt-0.5 size-6 shrink-0 accent-brand sm:mt-0"
       />
       <span>
         <span className="block font-bold">{item.label}</span>
@@ -195,7 +195,7 @@ function Summary({
   return (
     <aside
       aria-labelledby="selectie-titlu"
-      className="on-ink bg-ink p-6 text-paper lg:sticky lg:top-24"
+      className="on-ink rounded-lg bg-ink p-6 text-paper lg:sticky lg:top-24"
     >
       <h2 id="selectie-titlu" className="display-3">
         Selecția ta
@@ -204,9 +204,9 @@ function Summary({
         {items.length === 0 ? (
           <p className="mt-3">Nu ai ales nimic încă. Poți cere ofertă și fără să bifezi.</p>
         ) : (
-          <ul className="mt-4 border-t-2 border-accent">
+          <ul className="mt-4 border-t border-accent/50">
             {items.map((item) => (
-              <li key={item.id} className="border-b border-grey-700 py-2.5 font-semibold">
+              <li key={item.id} className="border-b border-accent/30 py-2.5 font-semibold">
                 {item.label}
               </li>
             ))}
@@ -278,7 +278,7 @@ function PrintSheet({
   if (items.length === 0) return null;
   return (
     <div aria-hidden="true" className="print-sheet hidden">
-      <p className="text-2xl font-black">{brandName}</p>
+      <p className="text-2xl font-bold">{brandName}</p>
       <p>{contactLine}</p>
       <p className="mt-8 text-xl font-bold">Lista pentru cererea de ofertă</p>
       <p>

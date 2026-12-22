@@ -95,7 +95,7 @@ export function LeadsAdmin({ onSignedOut }: { onSignedOut: () => void }) {
 
 function LeadCard({ lead, onStatus }: { lead: LeadRow; onStatus: (next: LeadStatus) => void }) {
   return (
-    <li className="grid gap-5 border-2 border-ink p-5 lg:grid-cols-[1fr_15rem]">
+    <li className="grid gap-5 rounded-lg border border-grey-400 p-5 lg:grid-cols-[1fr_15rem]">
       <div className="min-w-0">
         <p className="text-sm text-grey-700">
           {dateFormat.format(new Date(lead.createdAt))} · {lead.sourcePath}

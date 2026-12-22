@@ -1,6 +1,7 @@
 import { SiteCheckForm } from "@/components/forms/site-check-form";
 import { SitePage } from "@/components/layout/site-page";
 import { PageHero } from "@/components/sections/page-hero";
+import { CheckList } from "@/components/ui/check-list";
 import { quoteHref } from "@/lib/quote-link";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { checkIds, checkTexts } from "@/lib/site-check/report";
@@ -22,14 +23,14 @@ export default function SiteCheckPage() {
       <div className="container-site py-12 lg:py-16">
         <div className="max-w-[54rem]">
           <noscript>
-            <p className="mb-6 border-2 border-ink bg-grey-100 p-4 font-semibold">
+            <p className="mb-6 rounded-md bg-grey-100 p-4 font-semibold">
               Verificarea are nevoie de JavaScript. Îl poți porni din setările browserului.
             </p>
           </noscript>
           <SiteCheckForm auditHref={quoteHref("seo")} />
         </div>
       </div>
-      <section aria-labelledby="ce-verificam" className="border-t-2 border-ink bg-grey-100">
+      <section aria-labelledby="ce-verificam" className="bg-grey-100">
         <div className="container-site grid gap-8 section-y lg:grid-cols-[1fr_1.6fr] lg:gap-14">
           <div>
             <h2 id="ce-verificam" className="display-2">
@@ -41,13 +42,7 @@ export default function SiteCheckPage() {
               lipsă.
             </p>
           </div>
-          <ul className="grid self-start border-t-2 border-ink sm:grid-cols-2 sm:gap-x-10">
-            {checkIds.map((id) => (
-              <li key={id} className="border-b border-grey-400 py-3 font-semibold">
-                {checkTexts[id].label}
-              </li>
-            ))}
-          </ul>
+          <CheckList items={checkIds.map((id) => checkTexts[id].label)} />
         </div>
       </section>
     </SitePage>

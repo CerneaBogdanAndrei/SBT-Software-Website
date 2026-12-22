@@ -80,12 +80,15 @@ export function ThemesAdmin({ onSignedOut }: { onSignedOut: () => void }) {
           <span className="sr-only"> (filă nouă)</span>
         </a>
       </p>
-      <div role="status" className="mt-4 bg-success-soft p-4 font-bold text-success empty:hidden">
+      <div
+        role="status"
+        className="mt-4 rounded-md bg-success-soft p-4 font-bold text-success empty:hidden"
+      >
         {notice}
       </div>
       <div role="alert" className="mt-4 empty:hidden">
         {failure ? (
-          <div className="flex flex-wrap items-center gap-4 bg-error-soft p-4">
+          <div className="flex flex-wrap items-center gap-4 rounded-md bg-error-soft p-4">
             <p className="font-bold text-error">{failure}</p>
             {state ? null : <Button onClick={() => request("GET")}>Reîncearcă</Button>}
           </div>
@@ -121,7 +124,7 @@ export function ThemesAdmin({ onSignedOut }: { onSignedOut: () => void }) {
       <dialog
         ref={dialogRef}
         aria-labelledby="teme-confirmare"
-        className="m-auto w-[min(32rem,calc(100vw-2rem))] border-2 border-ink bg-paper p-6 text-ink backdrop:bg-ink/60"
+        className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-lg border border-grey-400 bg-paper p-6 text-ink backdrop:bg-ink/60"
       >
         <h3 id="teme-confirmare" className="display-3">
           Activezi „{candidate?.name}”?
@@ -159,13 +162,13 @@ function ThemeCard({
   return (
     <li
       aria-current={active ? "true" : undefined}
-      className={`flex flex-col border-2 border-ink ${active ? "outline-4 outline-accent" : ""}`}
+      className={`flex flex-col overflow-hidden rounded-lg border border-grey-400 ${active ? "outline-4 outline-brand" : ""}`}
     >
       <svg
         viewBox={`0 0 ${theme.previewColors.length} 1`}
         preserveAspectRatio="none"
         aria-hidden="true"
-        className="h-14 w-full border-b-2 border-ink"
+        className="h-14 w-full border-b border-grey-400"
       >
         {theme.previewColors.map((color, index) => (
           <rect key={color} x={index} width="1" height="1" fill={color} />
@@ -184,7 +187,7 @@ function ThemeCard({
         {theme.options.map((option) => (
           <label
             key={option.key}
-            className="flex cursor-pointer items-start gap-3 border-2 border-grey-200 p-3"
+            className="flex cursor-pointer items-start gap-3 rounded-md border border-grey-200 p-3"
           >
             <input
               type="checkbox"

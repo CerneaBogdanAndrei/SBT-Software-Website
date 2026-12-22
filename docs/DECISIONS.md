@@ -31,6 +31,8 @@ Schimbată la 22 decembrie 2026, la cererea proprietarului. Prima variantă, gal
 - **Numele scris în unealtă** rămâne în browser: nu este trimis, salvat sau înregistrat.
 - **Semnul mărcii** este cursorul roz de după nume.
 - Temele sezoniere păstrează aceleași roluri de culoare. Ferestrele-exemplu nu se colorează după temă.
+- Tema întunecată urmează setarea dispozitivului, iar butonul din antet o schimbă. Alegerea stă în `localStorage`. Un script scurt din `<head>` o aplică înainte de prima afișare; hash-ul lui intră în politica de securitate la build. Fără JavaScript, site-ul rămâne luminos.
+- Ferestrele de exemplu rămân luminoase în tema întunecată, pentru că arată produse, nu site-ul nostru.
 
 ## Formulare
 
@@ -62,7 +64,9 @@ Schimbată la 22 decembrie 2026, la cererea proprietarului. Prima variantă, gal
 ## Juridic, verificat la 22 decembrie 2026
 
 - Platforma europeană SOL/ODR a fost închisă la 20 iulie 2025 prin [Regulamentul (UE) 2024/3228](https://eur-lex.europa.eu/eli/reg/2024/3228/oj). Linkul nu apare pe site.
-- Pentru SAL, sursele de presă indică platforma `reclamatiisal.anpc.ro` și o pictogramă de 250 x 50 px, după modificarea Ordinului ANPC 449/2022. Textul oficial nu a putut fi citit, deci site-ul are linkuri text către ANPC și SAL, iar pictograma așteaptă verificarea juridică.
+- Subsolul fiecărei pagini are pictograma SAL, cu link la `reclamatiisal.anpc.ro`, și un link vizibil la `www.anpc.ro`. Datele sunt în `src/config/legal.ts`.
+- `public/anpc-sal.png` este fișierul publicat pe [anpc.ro/sal](https://www.anpc.ro/sal), nemodificat. Are 201 x 50 px, deși sursele secundare vorbesc de 250 x 50 px. Nu l-am întins și nu l-am redesenat.
+- Linkul vizibil la ANPC vine din Ordinul ANPC 505/2026, citit pe site-uri juridice, nu în Monitorul Oficial. Verificarea juridică rămâne în `docs/TODO_OWNER.md`.
 
 ## Buget de JavaScript
 

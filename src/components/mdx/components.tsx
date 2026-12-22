@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
+import { keepHyphens } from "@/components/ui/keep-hyphens";
 import { brand } from "@/config/brand";
 import { company } from "@/config/company";
 import { pages, type PageId } from "@/config/pages";
@@ -19,7 +20,7 @@ function CompanyFacts() {
     ["Sediu social", company.registeredOffice],
   ].filter((fact): fact is [string, string] => Boolean(fact[1]));
   return (
-    <dl className="border-y-2 border-ink">
+    <dl className="border-y border-grey-400">
       {facts.map(([label, value]) => (
         <div
           key={label}
@@ -99,10 +100,10 @@ function TableFrame(props: ComponentProps<"table">) {
       tabIndex={0}
       role="region"
       aria-label="Tabel"
-      className="overflow-x-auto border-2 border-ink"
+      className="overflow-x-auto rounded-lg border border-grey-400"
     >
       <table
-        className="w-full border-collapse text-left text-base [&_td]:border-t [&_td]:border-grey-200 [&_td]:p-2.5 [&_td]:align-top sm:[&_td]:p-3 [&_th]:bg-ink [&_th]:p-3 [&_th]:text-paper"
+        className="w-full border-collapse text-left text-base [&_td]:border-t [&_td]:border-grey-200 [&_td]:p-2.5 [&_td]:align-top sm:[&_td]:p-3 [&_th]:bg-grey-100 [&_th]:p-3 [&_th]:text-ink"
         {...props}
       />
     </div>
@@ -119,4 +120,6 @@ export const mdxComponents = {
   UncollectedDevices,
   WebsitePrice,
   table: TableFrame,
+  p: ({ children }: { children?: ReactNode }) => <p>{keepHyphens(children)}</p>,
+  li: ({ children }: { children?: ReactNode }) => <li>{keepHyphens(children)}</li>,
 };

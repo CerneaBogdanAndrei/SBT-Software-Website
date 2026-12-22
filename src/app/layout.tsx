@@ -3,6 +3,7 @@ import { Gabarito, Onest } from "next/font/google";
 import type { ReactNode } from "react";
 import { brand, siteUrl } from "@/config/brand";
 import { PageBehaviour } from "@/lib/analytics/listener";
+import { colorModeScript } from "@/lib/color-mode";
 import "./globals.css";
 
 const gabarito = Gabarito({
@@ -26,13 +27,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: brand.colors.accent,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: brand.colors.accent },
+    { media: "(prefers-color-scheme: dark)", color: brand.colors.night },
+  ],
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="ro" className={`${gabarito.variable} ${onest.variable}`}>
+    <html lang="ro" className={`${gabarito.variable} ${onest.variable}`} suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: colorModeScript }} />
         <link rel="stylesheet" href="/site-theme.css" />
       </head>
       <body>

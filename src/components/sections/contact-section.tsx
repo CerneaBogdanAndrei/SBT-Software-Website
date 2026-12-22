@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { LeadForm } from "@/components/forms/lead-form";
 import { CallButton, WhatsAppButton } from "@/components/ui/contact-buttons";
+import { Keep, keepHyphens } from "@/components/ui/keep-hyphens";
 import { brand } from "@/config/brand";
 import { company } from "@/config/company";
 import { pages, type PageId } from "@/config/pages";
@@ -34,9 +35,11 @@ export function ContactSection({
       <div className="grid lg:grid-cols-[5fr_7fr]">
         <div className="bg-accent px-[clamp(1rem,4vw,2.5rem)] py-12 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))]">
           <h2 id={`${formAnchor}-titlu`} className="display-2">
-            {heading}
+            {keepHyphens(heading)}
           </h2>
-          <div className="mt-5 max-w-[42ch] space-y-3 text-lg">{intro}</div>
+          <div className="mt-5 max-w-[42ch] space-y-3 text-lg">
+            <Keep>{intro}</Keep>
+          </div>
           <div className="mt-8 flex flex-col items-start gap-3">
             <CallButton page={page} service={selected} />
             <WhatsAppButton page={page} service={selected} />

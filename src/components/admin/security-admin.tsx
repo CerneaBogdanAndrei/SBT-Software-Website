@@ -114,14 +114,20 @@ export function SecurityAdmin({
           Securitatea contului
         </h2>
         {required ? (
-          <p className="mt-3 max-w-[65ch] border-2 border-ink bg-accent p-4 font-bold">
+          <p className="mt-3 max-w-[65ch] rounded-lg border border-grey-400 bg-accent p-4 font-bold">
             Pornește verificarea în doi pași ca să vezi cererile și temele.
           </p>
         ) : null}
-        <div role="status" className="mt-4 bg-success-soft p-4 font-bold text-success empty:hidden">
+        <div
+          role="status"
+          className="mt-4 rounded-md bg-success-soft p-4 font-bold text-success empty:hidden"
+        >
           {notice}
         </div>
-        <div role="alert" className="mt-4 bg-error-soft p-4 font-bold text-error empty:hidden">
+        <div
+          role="alert"
+          className="mt-4 rounded-md bg-error-soft p-4 font-bold text-error empty:hidden"
+        >
           {failure}
         </div>
       </div>
@@ -173,7 +179,7 @@ export function SecurityAdmin({
           </form>
           <div>
             <h3 className="display-3">Sesiuni deschise</h3>
-            <ul className="mt-4 border-t-2 border-ink">
+            <ul className="mt-4 border-t border-grey-400">
               {data.sessions.map((session) => (
                 <li
                   key={`${session.createdAt}-${session.device}`}
@@ -196,7 +202,7 @@ export function SecurityAdmin({
           {data.audit.length > 0 ? (
             <div>
               <h3 className="display-3">Jurnal de activitate</h3>
-              <ul className="mt-4 border-t-2 border-ink">
+              <ul className="mt-4 border-t border-grey-400">
                 {data.audit.map((entry) => (
                   <li
                     key={entry.id}
@@ -280,7 +286,7 @@ function TwoFactor({
 
   if (recoveryCodes) {
     return (
-      <div className="max-w-xl border-2 border-ink p-5">
+      <div className="max-w-xl rounded-lg border border-grey-400 p-5">
         <h3 className="display-3">Păstrează codurile de rezervă</h3>
         <p className="mt-3">
           Fiecare cod merge o singură dată, dacă pierzi telefonul. Nu le mai afișăm după ce închizi
@@ -317,7 +323,7 @@ function TwoFactor({
           width={220}
           height={220}
           alt="Cod QR pentru aplicația de autentificare"
-          className="border-2 border-ink"
+          className="rounded-lg border border-grey-400"
         />
         <p>
           Nu poți scana? Scrie cheia manual:{" "}
