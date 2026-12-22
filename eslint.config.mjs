@@ -14,6 +14,10 @@ export default defineConfig([
     },
   },
   { files: ["src/app/layout.tsx"], rules: { "@next/next/no-css-tags": "off" } },
+  {
+    files: ["src/components/admin/security-admin.tsx"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
   { files: ["scripts/**"], rules: { "no-console": "off" } },
   globalIgnores([
     ".next/**",

@@ -31,6 +31,8 @@ Aceste afirmații descriu cum lucrați. Sunt pe site și trebuie să fie reale:
 
 ## Nu blochează lansarea
 
+- [ ] Verificarea în doi pași pentru fiecare partener, la prima autentificare. Codurile de rezervă se păstrează în afara calculatorului
+- [ ] Pașii pentru server din `docs/SECURITATE.md`: firewall, HTTPS, copii de siguranță, actualizări
 - [ ] Conturile de administrare pentru parteneri: `pnpm admin:user adresa@firma.ro` pe server
 - [ ] Prețul programului de gestiune și al celorlalte produse fără preț: `src/config/offers.ts`
 

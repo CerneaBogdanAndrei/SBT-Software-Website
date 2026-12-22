@@ -35,7 +35,8 @@
 - Păstrat de acolo: registrul de teme cu listă albă, opțiuni pe temă, confirmare la activare, jurnal de audit, memorie de 30 de secunde, administrarea mereu în tema implicită.
 - Schimbat: tema vine ca foaie de stil (`/site-theme.css`), nu ca script. Merge fără JavaScript și nu clipește.
 - Animațiile au buton de oprire, cerut de WCAG 2.2.2.
-- Conturile de administrare se creează numai din linia de comandă. Parolele sunt păstrate cu scrypt, sesiunile țin 12 ore.
+- Conturile de administrare se creează numai din linia de comandă. Măsurile de protecție și riscurile acceptate sunt în `docs/SECURITATE.md`.
+- Codul QR pentru verificarea în doi pași se generează pe server cu `uqr`, fără alte dependențe. TOTP este scris cu `node:crypto` și verificat cu vectorii din RFC 6238.
 - Configuratorul nu adună prețuri lipsă și nu afișează un total fals. PDF-ul se face din fereastra de printare, fără o bibliotecă în plus.
 
 ## SEO

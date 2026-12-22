@@ -12,7 +12,7 @@ Romanian marketing site with lead forms and a free site check. Next.js App Route
 - `pnpm lighthouse`, `pnpm check:budget`: need a build made without fixtures
 - `pnpm check:launch`: lists missing owner data, fails while any is missing
 - `pnpm db:generate`, `pnpm db:migrate`
-- `pnpm admin:user <email>`: creates an admin account or changes its password
+- `pnpm admin:user <email>`: creates an admin account or changes its password. `--reset-2fa` and `--remove` are available
 - `pnpm leads:export [file]`, `pnpm leads:retry`, `pnpm leads:cleanup`
 
 Do not run `typecheck` and `build` at the same time: both write `.next/types`.
@@ -28,7 +28,9 @@ Do not run `typecheck` and `build` at the same time: both write `.next/types`.
 - `src/proxy.ts`: Content Security Policy per page. `scripts/postbuild.ts` hashes the inline scripts of every static page.
 - `src/config/themes.ts`: seasonal themes. `src/lib/themes` builds `/site-theme.css`, saves and caches the choice. Read `docs/TEME.md` before adding one.
 - `src/config/offers.ts`: products in the offer builder at `/cere-oferta`. Totals and message text are in `src/lib/offer/summary.ts`.
-- `/admin`: static shell, data only through `/api/admin/*`, every handler wrapped in `adminRoute`.
+- `/admin`: static shell, data only through `/api/admin/*`, every handler wrapped in `adminRoute`. Read `docs/SECURITATE.md` before changing it.
+- `src/lib/admin/authenticate.ts`: the only place that checks a password and a second factor. Sensitive changes call it again.
+- `src/db/runtime-role.ts`: rights of the database role used by the site. A new table needs a grant here.
 - `src/lib/launch.ts`: launch blockers.
 
 ## Non-negotiable rules
@@ -42,6 +44,13 @@ Do not run `typecheck` and `build` at the same time: both write `.next/types`.
 7. Secrets only in environment variables, validated in `src/lib/env.ts`, documented in `.env.example`.
 8. No personal data in logs, URLs or analytics events. `logger` accepts only a fixed set of fields.
 9. Never deploy or touch DNS without explicit approval.
+
+## Security rules
+
+- Admin changes are recorded with `recordAudit`. `audit_logs` is append-only, enforced by a trigger.
+- New public endpoints need an origin check, a body limit and `consumeRateLimit`.
+- New browser sources go through `src/lib/security/csp.ts`. Never add `unsafe-inline` or `unsafe-eval`.
+- GitHub Actions and Docker images stay pinned by hash.
 
 ## Conventions
 

@@ -3,7 +3,6 @@ import { Archivo } from "next/font/google";
 import type { ReactNode } from "react";
 import { brand, siteUrl } from "@/config/brand";
 import { PageBehaviour } from "@/lib/analytics/listener";
-import { AnalyticsScript } from "@/lib/analytics/script";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -40,7 +39,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         {children}
         <PageBehaviour />
-        <AnalyticsScript />
       </body>
     </html>
   );

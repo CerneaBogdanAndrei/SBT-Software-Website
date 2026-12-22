@@ -4,6 +4,7 @@ import { scriptHashesFor } from "@/lib/security/csp-hashes";
 
 export function proxy(request: NextRequest) {
   const production = process.env.SITE_ENV === "production";
+  const isAdmin = /^\/admin(\/|$)/.test(request.nextUrl.pathname);
   const response = NextResponse.next();
   response.headers.set(
     "Content-Security-Policy",
@@ -11,13 +12,14 @@ export function proxy(request: NextRequest) {
       scriptHashes: scriptHashesFor(request.nextUrl.pathname),
       analyticsOrigin: originOf(process.env.NEXT_PUBLIC_UMAMI_SRC),
       development: process.env.NODE_ENV === "development",
+      admin: isAdmin,
+      upgradeInsecure: production,
     }),
   );
-  const isAdmin = /^\/admin(\/|$)/.test(request.nextUrl.pathname);
   if (production) {
-    response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains");
   }
-  if (!production || isAdmin) {
+  if (!production) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   return response;

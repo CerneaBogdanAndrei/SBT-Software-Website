@@ -19,9 +19,16 @@ export function headerSafe(value: string, maxLength = 150): string {
     .slice(0, maxLength);
 }
 
+const localHosts = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+const needsTls = (smtpUrl: string) =>
+  !URL.canParse(smtpUrl) || !localHosts.has(new URL(smtpUrl).hostname);
+
 export function createSmtpMailer(smtpUrl: string, from: string): Mailer {
   const transport = nodemailer.createTransport({
     url: smtpUrl,
+    requireTLS: needsTls(smtpUrl),
+    tls: { minVersion: "TLSv1.2" },
     connectionTimeout: 10_000,
     socketTimeout: 15_000,
     disableFileAccess: true,

@@ -3,11 +3,12 @@ import { z } from "zod";
 import { getDatabase } from "@/db/client";
 import { getEnv, rateLimitSecret } from "@/lib/env";
 import { errorCode, logger } from "@/lib/logger";
-import { consumeRateLimit, siteCheckRule } from "@/lib/security/rate-limit";
+import { consumeRateLimit, siteCheckRule, siteTargetRule } from "@/lib/security/rate-limit";
 import {
   BodyTooLargeError,
   clientAddress,
   isAllowedOrigin,
+  isJson,
   readJsonBody,
 } from "@/lib/security/request";
 import { verifyTurnstile } from "@/lib/security/turnstile";
@@ -30,15 +31,16 @@ export async function POST(request: Request) {
   const env = getEnv();
   if (!isAllowedOrigin(request.headers.get("origin"), env))
     return reply(403, { code: "forbidden" });
-  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+  if (!isJson(request)) {
     return reply(415, { code: "not-allowed" });
   }
   try {
     const payload = requestSchema.safeParse(await readJsonBody(request, 8 * 1024));
     if (!payload.success) return reply(422, { code: "not-allowed" });
-    parseTarget(payload.data.url);
+    const target = parseTarget(payload.data.url);
+    const db = getDatabase(env.DATABASE_URL);
     const allowed = await consumeRateLimit(
-      getDatabase(env.DATABASE_URL),
+      db,
       siteCheckRule,
       clientAddress(request.headers, env.TRUSTED_PROXY_HOPS),
       rateLimitSecret(env),
@@ -47,6 +49,10 @@ export async function POST(request: Request) {
     const challenge = await verifyTurnstile(env, payload.data.turnstileToken);
     if (challenge === "rejected") return reply(403, { code: "challenge-failed" });
     if (challenge === "unavailable") return reply(503, { code: "unavailable" });
+    const host = target.hostname.toLowerCase();
+    if (!(await consumeRateLimit(db, siteTargetRule, host, rateLimitSecret(env)))) {
+      return reply(429, { code: "rate-limited" });
+    }
     const report = await limiter.run(() => inspectSite(payload.data.url));
     return reply(200, { report });
   } catch (error) {

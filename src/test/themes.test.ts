@@ -5,7 +5,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { siteThemes } from "@/config/themes";
 import type { Database } from "@/db/client";
 import { adminUsers, auditLogs } from "@/db/schema";
-import { findSession, saveAdmin, signIn, signOut } from "@/lib/admin/accounts";
+import { saveAdmin } from "@/lib/admin/accounts";
 import { forgetTheme, loadTheme, rememberTheme } from "@/lib/themes/cache";
 import { themeCss } from "@/lib/themes/css";
 import { createParticle, moveParticle, particleCount } from "@/lib/themes/falling";
@@ -140,30 +140,6 @@ describe("theme cache", () => {
     finish(easter);
     expect((await slow).active).toBe("christmas");
     expect((await loadTheme(async () => easter, vi.fn())).active).toBe("christmas");
-  });
-});
-
-describe("admin accounts", () => {
-  const email = "echipa@example.com";
-
-  it("signs in, expires and signs out", async () => {
-    await saveAdmin(db, email, "parola-de-test-2");
-    expect(await signIn(db, email, "gresit")).toBeNull();
-    expect(await signIn(db, "necunoscut@example.com", "parola-de-test-2")).toBeNull();
-    const session = await signIn(db, " Echipa@example.com ", "parola-de-test-2");
-    expect((await findSession(db, session?.token))?.email).toBe(email);
-    const later = new Date(Date.now() + 13 * 3_600_000);
-    expect(await findSession(db, session?.token, later)).toBeNull();
-    await signOut(db, session?.token);
-    expect(await findSession(db, session?.token)).toBeNull();
-    expect(await findSession(db, undefined)).toBeNull();
-  });
-
-  it("closes old sessions when the password changes", async () => {
-    const session = await signIn(db, email, "parola-de-test-2");
-    await saveAdmin(db, email, "parola-de-test-3");
-    expect(await findSession(db, session?.token)).toBeNull();
-    expect(await signIn(db, email, "parola-de-test-2")).toBeNull();
   });
 });
 

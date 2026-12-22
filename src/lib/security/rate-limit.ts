@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { lt, sql } from "drizzle-orm";
+import { and, eq, gt, lt, sql } from "drizzle-orm";
 import type { Database } from "@/db/client";
 import { rateLimits } from "@/db/schema";
 
@@ -10,8 +10,23 @@ export const siteCheckRule: RateLimitRule = { scope: "check", limit: 6, windowMs
 export const loginRule: RateLimitRule = { scope: "login", limit: 10, windowMs: 15 * 60_000 };
 export const loginAccountRule: RateLimitRule = {
   scope: "login-account",
-  limit: 20,
+  limit: 50,
   windowMs: 60 * 60_000,
+};
+export const secondFactorRule: RateLimitRule = {
+  scope: "second-factor",
+  limit: 8,
+  windowMs: 15 * 60_000,
+};
+export const confirmationRule: RateLimitRule = {
+  scope: "confirmation",
+  limit: 2,
+  windowMs: 60 * 60_000,
+};
+export const siteTargetRule: RateLimitRule = {
+  scope: "check-target",
+  limit: 12,
+  windowMs: 10 * 60_000,
 };
 
 export function rateLimitKey(
@@ -39,4 +54,18 @@ export async function consumeRateLimit(
     .onConflictDoUpdate({ target: rateLimits.key, set: { hits: sql`${rateLimits.hits} + 1` } })
     .returning({ hits: rateLimits.hits });
   return (row?.hits ?? 1) <= rule.limit;
+}
+
+export async function refundRateLimit(
+  db: Database,
+  rule: RateLimitRule,
+  address: string,
+  secret: string,
+  now = Date.now(),
+): Promise<void> {
+  const key = rateLimitKey(rule, address, secret, now);
+  await db
+    .update(rateLimits)
+    .set({ hits: sql`${rateLimits.hits} - 1` })
+    .where(and(eq(rateLimits.key, key), gt(rateLimits.hits, 0)));
 }

@@ -21,6 +21,32 @@ function layout(heading: string, body: string): string {
   return `<!doctype html><html lang="ro"><body style="margin:0;background:${paper};color:${ink};font-family:Arial,sans-serif;font-size:16px;line-height:1.5"><div style="max-width:560px;margin:0 auto;padding:24px"><p style="background:${ink};color:${accent};padding:12px 16px;font-weight:bold;margin:0 0 24px">${escapeHtml(brand.name)}</p><h1 style="font-size:22px">${escapeHtml(heading)}</h1>${body}</div></body></html>`;
 }
 
+const securityEvents = {
+  password: "Parola contului tău de administrare a fost schimbată.",
+  "two-factor-on": "Verificarea în doi pași a fost pornită pentru contul tău de administrare.",
+  "two-factor-off": "Verificarea în doi pași a fost oprită pentru contul tău de administrare.",
+  recovery: "Un cod de rezervă a fost folosit pentru contul tău de administrare.",
+} as const;
+
+export type SecurityEvent = keyof typeof securityEvents;
+
+export function securityAlert(to: string, event: SecurityEvent): MailMessage {
+  const heading = "Schimbare de securitate";
+  const paragraphs = [
+    securityEvents[event],
+    "Dacă nu ai fost tu, schimbă parola imediat și închide celelalte sesiuni din Administrare, secțiunea Securitate.",
+  ];
+  return {
+    to,
+    subject: `${heading} | ${brand.name}`,
+    text: `${paragraphs.join("\n\n")}\n`,
+    html: layout(
+      heading,
+      paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join(""),
+    ),
+  };
+}
+
 export function leadNotification(lead: Lead, to: string): MailMessage {
   const rows: [string, string | null][] = [
     ["Serviciu", services[lead.service].label],

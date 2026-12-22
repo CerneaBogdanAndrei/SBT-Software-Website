@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { brand } from "@/config/brand";
@@ -36,5 +37,28 @@ describe("source rules", () => {
       (file) => !file.startsWith("test/") && /locul (1|întâi) (în|pe) google/i.test(read(file)),
     );
     expect(offenders).toEqual([]);
+  });
+
+  it("keeps secrets out of tracked files", () => {
+    const patterns = [
+      /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+      /\bAKIA[0-9A-Z]{16}\b/,
+      /\bgh[pousr]_[A-Za-z0-9]{36}/,
+      /\bgithub_pat_[A-Za-z0-9_]{40}/,
+      /\bsk-[A-Za-z0-9_-]{32}/,
+      /\bxox[abprs]-[A-Za-z0-9-]{20}/,
+      /\b0x4AAAAA[A-Za-z0-9_-]{20}/,
+      /smtps?:\/\/[^\s:@/"']+:[^\s@/"'$]+@/,
+    ];
+    const tracked = execFileSync("git", ["ls-files", "-co", "--exclude-standard"], {
+      encoding: "utf8",
+    });
+    const names = tracked.split("\n").filter((name) => name && existsSync(name));
+    const offenders = names.filter((name) => {
+      const text = readFileSync(name, "latin1");
+      return patterns.some((pattern) => pattern.test(text));
+    });
+    expect(offenders).toEqual([]);
+    expect(names.filter((name) => /(^|\/)\.env(\.|$)(?!example)/.test(name))).toEqual([]);
   });
 });

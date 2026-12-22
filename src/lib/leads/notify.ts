@@ -10,6 +10,7 @@ export async function notifyAboutLead(
   mailer: Mailer | null,
   notifyTo: string | undefined,
   lead: Lead,
+  allowConfirmation: (email: string) => Promise<boolean>,
 ): Promise<boolean> {
   try {
     if (!mailer || !notifyTo) throw Object.assign(new Error(), { code: "MAIL_NOT_CONFIGURED" });
@@ -22,6 +23,7 @@ export async function notifyAboutLead(
   await recordNotification(db, lead.id, "sent");
   if (lead.email) {
     try {
+      if (!(await allowConfirmation(lead.email))) return true;
       await mailer.send(leadConfirmation({ ...lead, email: lead.email }));
     } catch (error) {
       logger.warn({ event: "lead_confirmation_failed", leadId: lead.id, code: errorCode(error) });

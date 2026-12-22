@@ -1,6 +1,16 @@
-import { isIP } from "node:net";
+import ipaddr from "ipaddr.js";
 import { siteUrl } from "@/config/brand";
 import type { Env } from "@/lib/env";
+
+const isPlainAddress = (text: string) =>
+  ipaddr.IPv4.isValidFourPartDecimal(text) || ipaddr.IPv6.isValid(text);
+
+function networkOf(address: string): string {
+  const parsed = ipaddr.process(address);
+  if (!(parsed instanceof ipaddr.IPv6)) return parsed.toString();
+  const prefix = parsed.parts.slice(0, 4).map((part) => part.toString(16));
+  return `${prefix.join(":")}::/64`;
+}
 
 export function clientAddress(headers: Headers, trustedHops: number): string {
   if (trustedHops === 0) return "direct";
@@ -9,17 +19,28 @@ export function clientAddress(headers: Headers, trustedHops: number): string {
     .map((part) => part.trim())
     .filter(Boolean);
   const candidate = chain[chain.length - trustedHops];
-  return candidate && isIP(candidate) ? candidate : "unknown";
+  return candidate && isPlainAddress(candidate) ? networkOf(candidate) : "unknown";
 }
 
-export function isAllowedOrigin(origin: string | null, env: Env): boolean {
-  if (!origin) return false;
+export function allowedOrigins(env: Pick<Env, "ALLOWED_ORIGINS">): Set<string> {
   const allowed = new Set([new URL(siteUrl).origin]);
   for (const extra of env.ALLOWED_ORIGINS?.split(",") ?? []) {
     if (URL.canParse(extra.trim())) allowed.add(new URL(extra.trim()).origin);
   }
-  return allowed.has(origin);
+  return allowed;
 }
+
+export function isAllowedOrigin(origin: string | null, env: Env): boolean {
+  return origin !== null && allowedOrigins(env).has(origin);
+}
+
+export function isForeignFetch(headers: Headers): boolean {
+  const site = headers.get("sec-fetch-site");
+  return site !== null && site !== "same-origin" && site !== "none";
+}
+
+export const isJson = (request: Request) =>
+  /^application\/json\s*(;|$)/i.test(request.headers.get("content-type") ?? "");
 
 export class BodyTooLargeError extends Error {}
 

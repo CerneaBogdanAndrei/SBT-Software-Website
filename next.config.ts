@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
-import { staticSecurityHeaders } from "./src/lib/security/headers";
+import {
+  adminHeaders,
+  sharedImageHeaders,
+  staticSecurityHeaders,
+} from "./src/lib/security/headers";
 
 const nextConfig: NextConfig = {
   output: "standalone",
@@ -10,7 +14,12 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: import.meta.dirname,
   turbopack: { root: import.meta.dirname },
   async headers() {
-    return [{ source: "/:path*", headers: staticSecurityHeaders }];
+    return [
+      { source: "/:path*", headers: staticSecurityHeaders },
+      { source: "/og/:path*", headers: sharedImageHeaders },
+      { source: "/admin", headers: adminHeaders },
+      { source: "/api/admin/:path*", headers: adminHeaders },
+    ];
   },
   async redirects() {
     return [];

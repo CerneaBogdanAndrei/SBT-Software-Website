@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { crumbsFor, type Crumb } from "@/lib/seo/breadcrumbs";
 import { breadcrumbSchema, type SchemaNode } from "@/lib/seo/structured-data";
 import { ThemeEffects } from "@/components/theme/theme-effects";
+import { AnalyticsScript } from "@/lib/analytics/script";
 import { StickyActionBar } from "./action-bar";
 import { Footer } from "./footer";
 import { Header } from "./header";
@@ -45,6 +46,7 @@ export function SitePage({
       <Footer page={page} />
       <StickyActionBar page={page} />
       {quietPages.has(page) ? null : <ThemeEffects />}
+      <AnalyticsScript />
       {nodes.length > 0 ? <JsonLd nodes={nodes} /> : null}
     </>
   );

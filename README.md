@@ -15,7 +15,7 @@ Pentru baza locală, `DATABASE_URL` este `postgres://postgres:postgres@127.0.0.1
 
 ## Pe server
 
-1. Completează variabilele din `.env.example` într-un fișier `.env` de lângă `docker-compose.yml`, cu `SITE_ENV=production`.
+1. Completează variabilele din `.env.example` într-un fișier `.env` de lângă `docker-compose.yml`, cu `SITE_ENV=production`. Cheile și parolele se generează cu `openssl rand -hex 32`, câte una diferită pentru fiecare.
 2. Rulează `docker compose up --build --detach`. Migrările se aplică singure.
 3. Pune un reverse proxy cu HTTPS în fața portului `127.0.0.1:3000`. Proxy-ul trebuie să trimită `X-Forwarded-For`.
 4. Adaugă în cron:

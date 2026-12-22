@@ -6,11 +6,12 @@ import { notifyAboutLead } from "@/lib/leads/notify";
 import { submitLead } from "@/lib/leads/submit";
 import { errorCode, logger } from "@/lib/logger";
 import { createSmtpMailer } from "@/lib/mail/mailer";
-import { consumeRateLimit, leadRule } from "@/lib/security/rate-limit";
+import { confirmationRule, consumeRateLimit, leadRule } from "@/lib/security/rate-limit";
 import {
   BodyTooLargeError,
   clientAddress,
   isAllowedOrigin,
+  isJson,
   readJsonBody,
 } from "@/lib/security/request";
 import { verifyTurnstile } from "@/lib/security/turnstile";
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
   const env = getEnv();
   if (!isAllowedOrigin(request.headers.get("origin"), env))
     return reply(403, { code: "forbidden" });
-  if (!request.headers.get("content-type")?.startsWith("application/json")) {
+  if (!isJson(request)) {
     return NextResponse.redirect(new URL("/formular-indisponibil", siteUrl), 303);
   }
   try {
@@ -48,7 +49,9 @@ export async function POST(request: Request) {
       const mailer =
         env.SMTP_URL && env.MAIL_FROM ? createSmtpMailer(env.SMTP_URL, env.MAIL_FROM) : null;
       after(() =>
-        notifyAboutLead(db, mailer, env.LEADS_NOTIFY_TO, lead).catch((error: unknown) =>
+        notifyAboutLead(db, mailer, env.LEADS_NOTIFY_TO, lead, (email) =>
+          consumeRateLimit(db, confirmationRule, email.toLowerCase(), rateLimitSecret(env)),
+        ).catch((error: unknown) =>
           logger.error({ event: "lead_status_failed", leadId: lead.id, code: errorCode(error) }),
         ),
       );

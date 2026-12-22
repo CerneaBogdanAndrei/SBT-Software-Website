@@ -7,6 +7,8 @@ type LogFields = {
   count?: number;
   page?: string;
   service?: string;
+  directive?: string;
+  blocked?: string;
 };
 
 function write(level: "info" | "warn" | "error", fields: LogFields) {

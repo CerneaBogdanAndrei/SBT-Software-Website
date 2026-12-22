@@ -134,6 +134,7 @@ describe("lead submission", () => {
 });
 
 describe("notifications", () => {
+  const allowed = async () => true;
   const savedLead = async (email = "") => {
     const result = await submitLead({ ...validPayload(), email }, dependencies());
     if (result.kind !== "accepted" || !result.lead) throw new Error("Lead was not saved");
@@ -144,7 +145,7 @@ describe("notifications", () => {
     const output = vi.spyOn(process.stdout, "write").mockReturnValue(true);
     const mailer: Mailer = { send: () => Promise.reject(new Error("smtp down")) };
     const lead = await savedLead();
-    expect(await notifyAboutLead(db, mailer, "noi@example.com", lead)).toBe(false);
+    expect(await notifyAboutLead(db, mailer, "noi@example.com", lead, allowed)).toBe(false);
     const logged = output.mock.calls.join("");
     output.mockRestore();
     const waiting = await findUnnotified(db, new Date(Date.now() + 1000));
@@ -157,9 +158,14 @@ describe("notifications", () => {
   it("notifies the team and confirms to the visitor", async () => {
     const sent: MailMessage[] = [];
     const mailer: Mailer = { send: async (message) => void sent.push(message) };
-    await notifyAboutLead(db, mailer, "noi@example.com", await savedLead("client@example.com"));
+    const recipient = "client@example.com";
+    await notifyAboutLead(db, mailer, "noi@example.com", await savedLead(recipient), allowed);
     expect(sent.map((message) => message.to)).toEqual(["noi@example.com", "client@example.com"]);
     expect(await findUnnotified(db, new Date(Date.now() + 1000))).toHaveLength(0);
+    const refused = async () => false;
+    await notifyAboutLead(db, mailer, "noi@example.com", await savedLead(recipient), refused);
+    expect(sent.at(-1)?.to).toBe("noi@example.com");
+    expect(sent).toHaveLength(3);
   });
 });
 

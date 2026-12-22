@@ -3,6 +3,9 @@ import path from "node:path";
 import { getEnv } from "./lib/env";
 
 export function verifyRuntime(): void {
+  if (process.env.NODE_ENV === "production" && !process.env.SITE_ENV) {
+    throw new Error("SITE_ENV must be set explicitly");
+  }
   const env = getEnv();
   const buildInfo = path.join(process.cwd(), "build-info.json");
   if (env.SITE_ENV !== "production" || !existsSync(buildInfo)) return;

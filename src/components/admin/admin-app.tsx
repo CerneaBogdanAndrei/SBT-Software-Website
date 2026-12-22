@@ -3,13 +3,15 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/fields";
-import { adminErrorMessage, adminFetch } from "./api";
+import { AdminError, adminErrorMessage, adminFetch } from "./api";
 import { LeadsAdmin } from "./leads-admin";
+import { CodeInput, SecurityAdmin } from "./security-admin";
 import { ThemesAdmin } from "./themes-admin";
 
 const tabs = [
   { id: "cereri", label: "Cereri de ofertă" },
   { id: "teme", label: "Gestiune teme" },
+  { id: "securitate", label: "Securitate" },
 ] as const;
 
 type TabId = (typeof tabs)[number]["id"];
@@ -17,7 +19,7 @@ type Session =
   | { state: "loading" }
   | { state: "signed-out" }
   | { state: "failed" }
-  | { state: "ready"; email: string };
+  | { state: "ready"; email: string; mustEnableTwoFactor: boolean };
 
 function tabFromAddress(): TabId {
   const requested = new URLSearchParams(window.location.search).get("tab");
@@ -30,13 +32,16 @@ export function AdminApp() {
 
   const load = useCallback(async () => {
     try {
-      const { email } = await adminFetch<{ email: string | null }>("session");
+      const { email, mustEnableTwoFactor } = await adminFetch<{
+        email: string | null;
+        mustEnableTwoFactor: boolean;
+      }>("session");
       if (!email) {
         setSession({ state: "signed-out" });
         return;
       }
-      setTab(tabFromAddress());
-      setSession({ state: "ready", email });
+      setTab(mustEnableTwoFactor ? "securitate" : tabFromAddress());
+      setSession({ state: "ready", email, mustEnableTwoFactor });
     } catch {
       setSession({ state: "failed" });
     }
@@ -60,6 +65,10 @@ export function AdminApp() {
   }
   if (session.state === "signed-out") return <SignIn onDone={load} />;
 
+  const visibleTabs = session.mustEnableTwoFactor
+    ? tabs.filter((item) => item.id === "securitate")
+    : tabs;
+
   function openTab(next: TabId) {
     setTab(next);
     window.history.replaceState(null, "", `?tab=${next}`);
@@ -82,7 +91,7 @@ export function AdminApp() {
         </div>
       </div>
       <nav aria-label="Secțiuni" className="mt-8 flex flex-wrap border-b-2 border-ink">
-        {tabs.map((item) => (
+        {visibleTabs.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -95,11 +104,15 @@ export function AdminApp() {
         ))}
       </nav>
       <div className="mt-8">
-        {tab === "teme" ? (
-          <ThemesAdmin onSignedOut={onSignedOut} />
-        ) : (
-          <LeadsAdmin onSignedOut={onSignedOut} />
-        )}
+        {tab === "securitate" ? (
+          <SecurityAdmin
+            required={session.mustEnableTwoFactor}
+            onChanged={load}
+            onSignedOut={onSignedOut}
+          />
+        ) : null}
+        {tab === "teme" ? <ThemesAdmin onSignedOut={onSignedOut} /> : null}
+        {tab === "cereri" ? <LeadsAdmin onSignedOut={onSignedOut} /> : null}
       </div>
     </>
   );
@@ -108,6 +121,7 @@ export function AdminApp() {
 function SignIn({ onDone }: { onDone: () => Promise<void> }) {
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [askCode, setAskCode] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -118,10 +132,13 @@ function SignIn({ onDone }: { onDone: () => Promise<void> }) {
       await adminFetch("session", "POST", {
         email: String(data.get("email") ?? "").trim(),
         password: String(data.get("password") ?? ""),
+        ...(askCode ? { code: String(data.get("code") ?? "").trim() } : {}),
       });
       await onDone();
     } catch (error) {
-      setFailure(adminErrorMessage(error));
+      const needsCode = error instanceof AdminError && error.code === "code-required";
+      if (needsCode) setAskCode(true);
+      setFailure(needsCode && !askCode ? null : adminErrorMessage(error));
       setBusy(false);
     }
   }
@@ -146,6 +163,7 @@ function SignIn({ onDone }: { onDone: () => Promise<void> }) {
           autoComplete="current-password"
           required
         />
+        {askCode ? <CodeInput id="admin-cod" /> : null}
         <div role="alert" className="font-bold text-error empty:hidden">
           {failure}
         </div>
