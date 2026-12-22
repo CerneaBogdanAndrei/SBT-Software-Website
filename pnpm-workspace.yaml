@@ -1,5 +1,7 @@
 packages:
   - .
+minimumReleaseAge: 1440
+blockExoticSubdeps: true
 allowBuilds:
   esbuild: true
   sharp: true
@@ -7,5 +9,6 @@ allowBuilds:
   "@embedded-postgres/windows-x64": false
   "@embedded-postgres/linux-x64": false
 overrides:
+  "@esbuild-kit/core-utils>esbuild": ">=0.28.0"
   css-what: ">=8.1.0"
   parse5: ">=8.1.1"

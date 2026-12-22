@@ -1,6 +1,6 @@
 services:
   database:
-    image: postgres:18-bookworm
+    image: postgres:18-bookworm@sha256:d010eedf02d9fddccef1645e12d6ea4154b2b412606e130bc2149740613fcbc0
     restart: unless-stopped
     environment:
       POSTGRES_USER: app
@@ -13,6 +13,13 @@ services:
       interval: 5s
       timeout: 5s
       retries: 12
+    networks: [private]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 200
+    mem_limit: 1g
+    logging: &logging
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
 
   migrate:
     image: company-website
@@ -23,16 +30,13 @@ services:
         NEXT_PUBLIC_UMAMI_SRC: ${NEXT_PUBLIC_UMAMI_SRC:-}
         NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
     command: ["node", "scripts/migrate.mjs"]
-    environment: &environment
-      SITE_ENV: ${SITE_ENV:-staging}
+    environment:
       DATABASE_URL: postgres://app:${POSTGRES_PASSWORD}@database:5432/app
-      RATE_LIMIT_SECRET: ${RATE_LIMIT_SECRET:-}
-      SMTP_URL: ${SMTP_URL:-}
-      MAIL_FROM: ${MAIL_FROM:-}
-      LEADS_NOTIFY_TO: ${LEADS_NOTIFY_TO:-}
-      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
-      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+      APP_DATABASE_PASSWORD: ${APP_DATABASE_PASSWORD:?set APP_DATABASE_PASSWORD}
+    networks: [private]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
     depends_on:
       database:
         condition: service_healthy
@@ -41,17 +45,37 @@ services:
     image: company-website
     build: *build
     restart: unless-stopped
-    environment: *environment
+    environment:
+      SITE_ENV: ${SITE_ENV:-staging}
+      DATABASE_URL: postgres://site_app:${APP_DATABASE_PASSWORD}@database:5432/app
+      RATE_LIMIT_SECRET: ${RATE_LIMIT_SECRET:?set RATE_LIMIT_SECRET}
+      ADMIN_ENCRYPTION_KEY: ${ADMIN_ENCRYPTION_KEY:?set ADMIN_ENCRYPTION_KEY}
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      LEADS_NOTIFY_TO: ${LEADS_NOTIFY_TO:-}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:-}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-1}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-}
+    networks: [private, public]
+    pids_limit: 200
+    mem_limit: 1g
+    logging: *logging
     ports:
       - "127.0.0.1:3000:3000"
     read_only: true
     tmpfs:
       - /tmp
+      - /app/.next/cache:uid=1000,gid=1000,mode=0700
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     depends_on:
       migrate:
         condition: service_completed_successfully
+
+networks:
+  private:
+    internal: true
+  public:
 
 volumes:
   database:
