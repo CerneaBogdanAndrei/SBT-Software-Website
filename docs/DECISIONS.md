@@ -29,6 +29,15 @@
 - Fără JavaScript formularul nu poate trece de Turnstile. Pagina arată datele de contact, iar un POST clasic duce la `/formular-indisponibil`, ca datele să nu ajungă în URL.
 - Păstrare propusă: 12 luni, apoi anonimizare cu `pnpm leads:cleanup`, zilnic din cron. Așteaptă confirmarea proprietarului.
 
+## Administrare, teme și ofertă
+
+- Planul inițial nu avea administrare. Proprietarul a cerut-o pe 22 decembrie 2026, împreună cu managerul de teme, după modelul proiectului GlobalECR.
+- Păstrat de acolo: registrul de teme cu listă albă, opțiuni pe temă, confirmare la activare, jurnal de audit, memorie de 30 de secunde, administrarea mereu în tema implicită.
+- Schimbat: tema vine ca foaie de stil (`/site-theme.css`), nu ca script. Merge fără JavaScript și nu clipește.
+- Animațiile au buton de oprire, cerut de WCAG 2.2.2.
+- Conturile de administrare se creează numai din linia de comandă. Parolele sunt păstrate cu scrypt, sesiunile țin 12 ore.
+- Configuratorul nu adună prețuri lipsă și nu afișează un total fals. PDF-ul se face din fereastra de printare, fără o bibliotecă în plus.
+
 ## SEO
 
 - Roboții AI de căutare și de antrenare sunt permiși, pentru că scopul este vizibilitatea. Se schimbă în `src/config/crawlers.ts`.

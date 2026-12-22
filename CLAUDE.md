@@ -12,6 +12,7 @@ Romanian marketing site with lead forms and a free site check. Next.js App Route
 - `pnpm lighthouse`, `pnpm check:budget`: need a build made without fixtures
 - `pnpm check:launch`: lists missing owner data, fails while any is missing
 - `pnpm db:generate`, `pnpm db:migrate`
+- `pnpm admin:user <email>`: creates an admin account or changes its password
 - `pnpm leads:export [file]`, `pnpm leads:retry`, `pnpm leads:cleanup`
 
 Do not run `typecheck` and `build` at the same time: both write `.next/types`.
@@ -25,6 +26,9 @@ Do not run `typecheck` and `build` at the same time: both write `.next/types`.
 - `src/lib/leads`: validation, saving, notification, export. `submitLead` holds the flow, the route only wires dependencies.
 - `src/lib/site-check`: free site check. Read `docs/THREAT_MODEL_SITE_CHECK.md` first.
 - `src/proxy.ts`: Content Security Policy per page. `scripts/postbuild.ts` hashes the inline scripts of every static page.
+- `src/config/themes.ts`: seasonal themes. `src/lib/themes` builds `/site-theme.css`, saves and caches the choice. Read `docs/TEME.md` before adding one.
+- `src/config/offers.ts`: products in the offer builder at `/cere-oferta`. Totals and message text are in `src/lib/offer/summary.ts`.
+- `/admin`: static shell, data only through `/api/admin/*`, every handler wrapped in `adminRoute`.
 - `src/lib/launch.ts`: launch blockers.
 
 ## Non-negotiable rules

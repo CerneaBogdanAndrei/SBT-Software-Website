@@ -25,4 +25,6 @@ Pentru baza locală, `DATABASE_URL` este `postgres://postgres:postgres@127.0.0.1
 0 3 * * * docker compose exec -T app node scripts/leads-cleanup.mjs
 ```
 
+Cont de administrare: `docker compose exec app node scripts/admin-user.mjs adresa@firma.ro`, apoi autentificare la `/admin`.
+
 Export cereri: `docker compose exec -T app node scripts/leads-export.mjs /tmp/leads.csv`.

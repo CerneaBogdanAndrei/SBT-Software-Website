@@ -27,7 +27,12 @@ Aceste afirmații descriu cum lucrați. Sunt pe site și trebuie să fie reale:
 - [ ] Tehnologiile listate la `/software-la-comanda`
 - [ ] Serverele din Uniunea Europeană pentru aplicațiile clienților
 
+- [ ] Lista de produse și servicii din configurator: `src/config/offers.ts`
+
 ## Nu blochează lansarea
+
+- [ ] Conturile de administrare pentru parteneri: `pnpm admin:user adresa@firma.ro` pe server
+- [ ] Prețul programului de gestiune și al celorlalte produse fără preț: `src/config/offers.ts`
 
 - [ ] Logo final. Acum numele este scris cu fontul site-ului
 - [ ] Numele, rolurile, datele de contact și pozele celor trei parteneri. Secțiunea este ascunsă până atunci
