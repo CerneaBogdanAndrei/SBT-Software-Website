@@ -70,6 +70,7 @@ export default async function GuidePage({ params }: Props) {
           publishedAt: guide.publishedAt,
           updatedAt: guide.updatedAt,
           author,
+          imagePath: `/og/ghid-${guide.slug}`,
         }),
       ]}
     >

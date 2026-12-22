@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SitePage } from "@/components/layout/site-page";
 import { ContactSection } from "@/components/sections/contact-section";
 import { Faq } from "@/components/sections/faq";
+import { RelatedGuides } from "@/components/sections/related-guides";
 import { PageHero } from "@/components/sections/page-hero";
 import { Steps } from "@/components/sections/steps";
 import { ScreenshotList } from "@/components/sections/store-app-proof";
@@ -87,6 +88,7 @@ export default function StoreAppPage() {
       />
 
       <Faq items={storeAppFaq} related={["software", "ghiduri", "preturi"]} />
+      <RelatedGuides service="gestiune" />
       <ContactSection
         page="gestiune"
         heading="Cere o demonstrație"

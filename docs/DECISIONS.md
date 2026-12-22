@@ -42,8 +42,9 @@
 ## SEO
 
 - Roboții AI de căutare și de antrenare sunt permiși, pentru că scopul este vizibilitatea. Se schimbă în `src/config/crawlers.ts`.
-- FAQ-ul nu are marcaj `FAQPage`: nu ne bazăm pe rezultate îmbogățite.
-- `llms.txt` nu a fost adăugat.
+- FAQ-ul nu are marcaj `FAQPage`: Google nu mai afișează aceste rezultate din 7 mai 2026.
+- `llms.txt` nu a fost adăugat: Google spune că nu ajută și nu strică.
+- Analiza completă și pașii următori sunt în `docs/SEO.md`.
 - Pagina `/proiecte` răspunde 404 și lipsește din meniu și sitemap până există primul proiect.
 
 ## Juridic, verificat la 22 decembrie 2026
@@ -54,3 +55,7 @@
 ## Buget de JavaScript
 
 Primul build de producție: 146–151 KB gzip la prima încărcare. Limita este 160 KB, în `performance-budget.json`, verificată în CI.
+
+## Citirea paginilor verificate
+
+`cheerio` a fost înlocuit cu `htmlparser2`. Arborele construit de `cheerio` avea timp pătratic: o pagină ostilă de 2 MB ținea serverul blocat peste 40 de secunde.

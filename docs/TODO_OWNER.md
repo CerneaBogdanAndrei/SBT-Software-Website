@@ -44,4 +44,9 @@ Aceste afirmații descriu cum lucrați. Sunt pe site și trebuie să fie reale:
 - [ ] Cifrele marcate în `docs/GUIDES_OUTLINES.md`
 - [ ] Autorul fiecărui ghid: `authorId` din frontmatter
 - [ ] Primul proiect, cu acordul clientului: `src/content/proiecte`
+- [ ] Profil Google Business, cu același nume, telefon și program ca pe site
+- [ ] Bing Places, Google Search Console și Bing Webmaster Tools, după ce există domeniul
+- [ ] Adresele profilurilor oficiale ale firmei (Google, Facebook, LinkedIn), pentru `sameAs`
+- [ ] Recenzii reale, cerute după fiecare lucrare. Fără recompense
+- [ ] Lucrări făcute în Brăila, cu detalii reale, dacă vreți o pagină separată pentru Brăila
 - [ ] Adresa Umami, dacă vreți statistici

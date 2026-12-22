@@ -38,6 +38,7 @@ export function organizationSchema(): SchemaNode {
     name: brand.name,
     legalName: company.legalName,
     url: siteUrl,
+    logo: absoluteUrl("/logo.png"),
     email: brand.email,
     telephone: brand.phone,
     taxID: company.cui,
@@ -60,6 +61,7 @@ export function localBusinessSchema(): SchemaNode {
     "@id": businessId,
     name: brand.name,
     url: siteUrl,
+    image: absoluteUrl("/logo.png"),
     telephone: brand.phone,
     email: brand.email,
     parentOrganization: { "@id": organizationId },
@@ -126,12 +128,14 @@ export function articleSchema(input: {
   publishedAt: string;
   updatedAt: string;
   author: string | null;
+  imagePath: string;
 }): SchemaNode {
   return node("Article", {
     headline: input.title,
     description: input.description,
     url: absoluteUrl(input.path),
     mainEntityOfPage: absoluteUrl(input.path),
+    image: absoluteUrl(input.imagePath),
     datePublished: input.publishedAt,
     dateModified: input.updatedAt,
     inLanguage: "ro",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SitePage } from "@/components/layout/site-page";
 import { ContactSection } from "@/components/sections/contact-section";
 import { Faq } from "@/components/sections/faq";
+import { RelatedGuides } from "@/components/sections/related-guides";
 import { PageHero } from "@/components/sections/page-hero";
 import { Steps } from "@/components/sections/steps";
 import { ButtonLink } from "@/components/ui/button";
@@ -164,6 +165,7 @@ export default function SeoPage() {
       </section>
 
       <Faq items={seoFaq} related={["site", "verificare-site", "ghiduri"]} />
+      <RelatedGuides service="seo" />
       <ContactSection
         page="seo"
         heading="Cere un audit"

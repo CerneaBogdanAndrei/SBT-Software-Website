@@ -46,6 +46,11 @@ describe("structured data", () => {
     if (!company.openingHours) expect(text).not.toContain("openingHours");
   });
 
+  it("names a logo and an article image", () => {
+    expect(serializeJsonLd([organizationSchema()])).toContain('/logo.png"');
+    expect(serializeJsonLd([localBusinessSchema()])).toContain('/logo.png"');
+  });
+
   it("contains no ratings or reviews", () => {
     expect(serializeJsonLd([localBusinessSchema()])).not.toMatch(/rating|review/i);
   });
@@ -58,6 +63,7 @@ describe("structured data", () => {
       publishedAt: "2026-01-01",
       updatedAt: "2026-01-02",
       author: null,
+      imagePath: "/og/ghid-x",
     });
     expect(serializeJsonLd([article])).not.toContain("<");
   });

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SitePage } from "@/components/layout/site-page";
 import { ContactSection, OpeningHours } from "@/components/sections/contact-section";
 import { Nameplate } from "@/components/sections/nameplate";
+import { RelatedGuides } from "@/components/sections/related-guides";
 import { Steps } from "@/components/sections/steps";
 import { Accordion } from "@/components/ui/accordion";
 import { ButtonLink } from "@/components/ui/button";
@@ -175,6 +176,7 @@ export default function ComputerServicePage() {
         </div>
       </section>
 
+      <RelatedGuides service="service" />
       <ContactSection
         page="service"
         heading="Descrie problema"
