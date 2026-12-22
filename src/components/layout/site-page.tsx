@@ -1,0 +1,38 @@
+import type { ReactNode } from "react";
+import type { PageId } from "@/config/pages";
+import { Breadcrumbs } from "@/components/ui/breadcrumbs";
+import { JsonLd } from "@/components/ui/json-ld";
+import { crumbsFor, type Crumb } from "@/lib/seo/breadcrumbs";
+import { breadcrumbSchema, type SchemaNode } from "@/lib/seo/structured-data";
+import { StickyActionBar } from "./action-bar";
+import { Footer } from "./footer";
+import { Header } from "./header";
+
+export function SitePage({
+  page,
+  children,
+  schemas = [],
+  trail = [],
+  breadcrumbTone = "light",
+}: {
+  page: PageId;
+  children: ReactNode;
+  schemas?: SchemaNode[];
+  trail?: Crumb[];
+  breadcrumbTone?: "light" | "ink";
+}) {
+  const crumbs = [...crumbsFor(page), ...trail];
+  const nodes = crumbs.length > 1 ? [breadcrumbSchema(crumbs), ...schemas] : schemas;
+  return (
+    <>
+      <Header current={page} />
+      <main id="continut" tabIndex={-1} className="outline-none">
+        <Breadcrumbs crumbs={crumbs} tone={breadcrumbTone} />
+        {children}
+      </main>
+      <Footer page={page} />
+      <StickyActionBar page={page} />
+      {nodes.length > 0 ? <JsonLd nodes={nodes} /> : null}
+    </>
+  );
+}

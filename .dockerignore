@@ -1,0 +1,16 @@
+.git
+.github
+.next
+.data
+node_modules
+dist
+exports
+coverage
+playwright-report
+test-results
+.lighthouseci
+.env
+.env.*
+docs
+e2e
+*.log

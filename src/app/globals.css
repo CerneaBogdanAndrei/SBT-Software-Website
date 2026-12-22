@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-accent: #ffce1f;
+  --color-accent-deep: #f2bd00;
+  --color-ink: #141414;
+  --color-ink-soft: #2a2a2a;
+  --color-paper: #ffffff;
+  --color-grey-100: #f2f2f0;
+  --color-grey-200: #dededb;
+  --color-grey-400: #a3a39e;
+  --color-grey-500: #73736e;
+  --color-grey-700: #4a4a46;
+  --color-error: #b3170e;
+  --color-error-soft: #fdecea;
+  --color-success: #14663a;
+  --color-success-soft: #e6f4ea;
+  --font-sans: var(--font-archivo), "Arial", sans-serif;
+  --radius-*: initial;
+  --breakpoint-xs: 26rem;
+  --container-site: 80rem;
+  --ease-sign: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    scroll-padding-bottom: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  .on-ink :focus-visible {
+    outline-color: var(--color-accent);
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-accent);
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+@utility display-1 {
+  font-size: clamp(2.125rem, 1rem + 5.2vw, 5.25rem);
+  font-stretch: 118%;
+  font-weight: 850;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+@utility display-2 {
+  font-size: clamp(1.75rem, 1.2rem + 2.3vw, 3.25rem);
+  font-stretch: 116%;
+  font-weight: 820;
+  line-height: 1.06;
+  letter-spacing: -0.022em;
+}
+
+@utility display-3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-stretch: 110%;
+  font-weight: 760;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+}
+
+@utility section-y {
+  padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+  transition: background-color 150ms var(--ease-sign);
+
+  &:hover {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+  }
+}
+
+.accordion-mark::before,
+.accordion-mark::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 1rem;
+  height: 3px;
+  background: currentColor;
+  translate: -50% -50%;
+  transition: rotate 200ms var(--ease-sign);
+}
+
+.accordion-mark::after {
+  rotate: 90deg;
+}
+
+details[open] > summary .accordion-mark::after {
+  rotate: 0deg;
+}
+
+.mobile-menu {
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+}
+
+.mobile-menu:popover-open {
+  display: flex;
+}
+
+body:has(.mobile-menu:popover-open) {
+  overflow: hidden;
+}
+
+.action-bar {
+  padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+}
+
+body:has(form :is(input, textarea, select):focus) .action-bar {
+  display: none;
+}
+
+.prose-site {
+  > * + * {
+    margin-top: 1.15rem;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.125rem);
+    font-stretch: 112%;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    margin-top: 3rem;
+    padding-top: 1.25rem;
+    border-top: 3px solid var(--color-ink);
+  }
+
+  h3 {
+    font-size: 1.25rem;
+    font-stretch: 106%;
+    font-weight: 750;
+    line-height: 1.3;
+    margin-top: 2rem;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  ul {
+    list-style: square;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li::marker {
+    font-weight: 700;
+  }
+
+  a:not([class]) {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  a:not([class]):hover {
+    background: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .action-bar,
+  .mobile-menu {
+    display: none !important;
+  }
+}

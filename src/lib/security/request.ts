@@ -1,0 +1,48 @@
+import { isIP } from "node:net";
+import { siteUrl } from "@/config/brand";
+import type { Env } from "@/lib/env";
+
+export function clientAddress(headers: Headers, trustedHops: number): string {
+  if (trustedHops === 0) return "direct";
+  const chain = (headers.get("x-forwarded-for") ?? "")
+    .split(",")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const candidate = chain[chain.length - trustedHops];
+  return candidate && isIP(candidate) ? candidate : "unknown";
+}
+
+export function isAllowedOrigin(origin: string | null, env: Env): boolean {
+  if (!origin) return false;
+  const allowed = new Set([new URL(siteUrl).origin]);
+  for (const extra of env.ALLOWED_ORIGINS?.split(",") ?? []) {
+    if (URL.canParse(extra.trim())) allowed.add(new URL(extra.trim()).origin);
+  }
+  return allowed.has(origin);
+}
+
+export class BodyTooLargeError extends Error {}
+
+export async function readJsonBody(request: Request, maxBytes: number): Promise<unknown> {
+  const declared = Number(request.headers.get("content-length") ?? 0);
+  if (declared > maxBytes) throw new BodyTooLargeError();
+  if (!request.body) return null;
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      throw new BodyTooLargeError();
+    }
+    chunks.push(value);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8")) as unknown;
+  } catch {
+    return null;
+  }
+}
