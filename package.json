@@ -66,6 +66,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/migrate.ts",
     "db:local": "tsx scripts/local-database.ts",
+    "admin:user": "tsx scripts/admin-user.ts",
     "leads:export": "tsx scripts/leads-export.ts",
     "leads:retry": "tsx scripts/leads-retry.ts",
     "leads:cleanup": "tsx scripts/leads-cleanup.ts"

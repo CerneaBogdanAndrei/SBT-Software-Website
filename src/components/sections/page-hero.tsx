@@ -28,7 +28,7 @@ export function PageHero({
     ink: "on-ink bg-ink text-paper",
   };
   return (
-    <section className={`border-b-2 border-ink ${tones[tone]}`}>
+    <section className={`page-hero border-b-2 border-ink ${tones[tone]}`}>
       <div className="container-site pt-10 pb-12 sm:pt-14 lg:pt-16 lg:pb-14">
         <h1 className="max-w-[19ch] display-1">{keepHyphenatedWords(title)}</h1>
         <div

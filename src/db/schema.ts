@@ -1,7 +1,18 @@
-import { index, integer, pgEnum, pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
+import {
+  bigint,
+  index,
+  integer,
+  jsonb,
+  pgEnum,
+  pgTable,
+  text,
+  timestamp,
+  uuid,
+} from "drizzle-orm/pg-core";
+import { leadStatuses } from "../config/lead-status";
 import { serviceIds } from "../config/services";
 
-export const leadStatus = pgEnum("lead_status", ["new", "contacted", "won", "lost", "spam"]);
+export const leadStatus = pgEnum("lead_status", leadStatuses);
 export const notificationStatus = pgEnum("notification_status", [
   "pending",
   "sent",
@@ -48,6 +59,39 @@ export const rateLimits = pgTable(
   },
   (table) => [index("rate_limits_expires_idx").on(table.expiresAt)],
 );
+
+export const siteSettings = pgTable("site_settings", {
+  key: text("key").primaryKey(),
+  content: jsonb("content").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const adminUsers = pgTable("admin_users", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  email: text("email").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const adminSessions = pgTable(
+  "admin_sessions",
+  {
+    tokenHash: text("token_hash").primaryKey(),
+    adminId: uuid("admin_id")
+      .notNull()
+      .references(() => adminUsers.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  },
+  (table) => [index("admin_sessions_expires_idx").on(table.expiresAt)],
+);
+
+export const auditLogs = pgTable("audit_logs", {
+  id: bigint("id", { mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  adminId: uuid("admin_id").references(() => adminUsers.id, { onDelete: "set null" }),
+  action: text("action").notNull(),
+  details: jsonb("details").notNull(),
+});
 
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;

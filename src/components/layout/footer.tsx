@@ -18,7 +18,7 @@ export function Footer({ page }: { page: PageId | null }) {
     "inline-flex min-h-11 items-center underline-offset-4 hover:text-accent hover:underline";
 
   return (
-    <footer className="on-ink overflow-hidden bg-ink text-paper">
+    <footer className="site-footer on-ink overflow-hidden bg-ink text-paper">
       <div className="container-site grid gap-x-8 gap-y-10 pt-14 pb-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
         <div className="sm:col-span-2 lg:col-span-1">
           <p className="display-3">{brand.name}</p>

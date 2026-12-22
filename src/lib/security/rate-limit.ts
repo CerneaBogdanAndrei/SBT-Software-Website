@@ -7,6 +7,12 @@ export type RateLimitRule = { scope: string; limit: number; windowMs: number };
 
 export const leadRule: RateLimitRule = { scope: "lead", limit: 5, windowMs: 10 * 60_000 };
 export const siteCheckRule: RateLimitRule = { scope: "check", limit: 6, windowMs: 10 * 60_000 };
+export const loginRule: RateLimitRule = { scope: "login", limit: 10, windowMs: 15 * 60_000 };
+export const loginAccountRule: RateLimitRule = {
+  scope: "login-account",
+  limit: 20,
+  windowMs: 60 * 60_000,
+};
 
 export function rateLimitKey(
   rule: RateLimitRule,

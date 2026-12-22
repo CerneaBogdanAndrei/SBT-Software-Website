@@ -5,7 +5,13 @@ import { gzipSync } from "node:zlib";
 const { firstLoadKilobytes } = JSON.parse(readFileSync("performance-budget.json", "utf8")) as {
   firstLoadKilobytes: number;
 };
-const routes = ["index", "creare-site-galati", "service-calculatoare-galati", "contact"];
+const routes = [
+  "index",
+  "creare-site-galati",
+  "service-calculatoare-galati",
+  "contact",
+  "cere-oferta",
+];
 let failed = false;
 
 for (const route of routes) {

@@ -4,7 +4,7 @@ import { isPublished, pages, type PageId } from "@/config/pages";
 import { ButtonLink } from "@/components/ui/button";
 import { CallButton, WhatsAppButton } from "@/components/ui/contact-buttons";
 import { Icon } from "@/components/ui/icon";
-import { quoteHref } from "@/lib/quote-link";
+import { offerHrefFrom } from "@/lib/quote-link";
 import { Wordmark } from "./wordmark";
 
 const menuId = "meniu-mobil";
@@ -12,7 +12,7 @@ const menuId = "meniu-mobil";
 export function Header({ current }: { current: PageId | null }) {
   const links = mainNavigation.filter((item) => isPublished(item.page));
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ink bg-paper">
+    <header className="site-header sticky top-0 z-30 border-b-2 border-ink bg-paper">
       <div className="container-site flex min-h-16 items-center justify-between gap-4">
         <Link href="/" className="inline-flex min-h-11 items-center">
           <Wordmark />
@@ -34,7 +34,11 @@ export function Header({ current }: { current: PageId | null }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <ButtonLink href={quoteHref(current)} tone="accent" className="hidden! sm:inline-flex!">
+          <ButtonLink
+            href={offerHrefFrom(current)}
+            tone="accent"
+            className="hidden! sm:inline-flex!"
+          >
             Cere ofertă
           </ButtonLink>
           <button
@@ -94,7 +98,7 @@ function MobileMenu({
         </ul>
       </nav>
       <div className="container-site mt-auto grid gap-3 py-6">
-        <ButtonLink href={quoteHref(current)} tone="ink">
+        <ButtonLink href={offerHrefFrom(current)} tone="ink">
           Cere ofertă
         </ButtonLink>
         <CallButton page={current ?? "home"} tone="outline" />

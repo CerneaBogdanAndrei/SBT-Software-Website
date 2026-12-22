@@ -1,5 +1,6 @@
-import { and, eq, inArray, isNull, lt, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, lt, sql } from "drizzle-orm";
 import type { Database } from "@/db/client";
+import type { LeadStatus } from "@/config/lead-status";
 import { leads, type Lead, type NewLead } from "@/db/schema";
 
 export const maxNotificationAttempts = 8;
@@ -63,4 +64,40 @@ export async function anonymizeLeadsBefore(db: Database, cutoff: Date): Promise<
 
 export function listLeads(db: Database): Promise<Lead[]> {
   return db.select().from(leads).orderBy(leads.createdAt);
+}
+
+export async function recentLeads(db: Database, status: LeadStatus | null, limit = 200) {
+  return db
+    .select({
+      id: leads.id,
+      createdAt: leads.createdAt,
+      service: leads.service,
+      name: leads.name,
+      phone: leads.phone,
+      email: leads.email,
+      company: leads.company,
+      message: leads.message,
+      sourcePath: leads.sourcePath,
+      status: leads.status,
+      notificationStatus: leads.notificationStatus,
+    })
+    .from(leads)
+    .where(and(isNull(leads.anonymizedAt), status ? eq(leads.status, status) : undefined))
+    .orderBy(desc(leads.createdAt))
+    .limit(limit);
+}
+
+export type LeadSummary = Awaited<ReturnType<typeof recentLeads>>[number];
+
+export async function setLeadStatus(
+  db: Database,
+  id: string,
+  status: LeadStatus,
+): Promise<boolean> {
+  const rows = await db
+    .update(leads)
+    .set({ status })
+    .where(eq(leads.id, id))
+    .returning({ id: leads.id });
+  return rows.length > 0;
 }

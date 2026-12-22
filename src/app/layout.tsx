@@ -28,6 +28,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ro" className={archivo.variable}>
+      <head>
+        <link rel="stylesheet" href="/site-theme.css" />
+      </head>
       <body>
         <a
           href="#continut"

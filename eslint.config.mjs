@@ -13,6 +13,7 @@ export default defineConfig([
       "@typescript-eslint/no-explicit-any": "error",
     },
   },
+  { files: ["src/app/layout.tsx"], rules: { "@next/next/no-css-tags": "off" } },
   { files: ["scripts/**"], rules: { "no-console": "off" } },
   globalIgnores([
     ".next/**",

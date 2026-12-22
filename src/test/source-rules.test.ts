@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { brand } from "@/config/brand";
@@ -6,7 +6,7 @@ import { brand } from "@/config/brand";
 const root = path.resolve("src");
 const files = readdirSync(root, { recursive: true, encoding: "utf8" })
   .map((file) => file.replaceAll("\\", "/"))
-  .filter((file) => /\.(tsx?|mdx|css)$/.test(file));
+  .filter((file) => /\.(tsx?|mdx|css)$/.test(file) && statSync(path.join(root, file)).isFile());
 
 const read = (file: string) => readFileSync(path.join(root, file), "utf8");
 

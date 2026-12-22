@@ -8,6 +8,13 @@
       "when": 1797937035513,
       "tag": "0000_amazing_cassandra_nova",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797945144903,
+      "tag": "0001_unusual_lady_mastermind",
+      "breakpoints": true
     }
   ]
 }

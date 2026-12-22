@@ -13,9 +13,11 @@ export function proxy(request: NextRequest) {
       development: process.env.NODE_ENV === "development",
     }),
   );
+  const isAdmin = /^\/admin(\/|$)/.test(request.nextUrl.pathname);
   if (production) {
     response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-  } else {
+  }
+  if (!production || isAdmin) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
   return response;

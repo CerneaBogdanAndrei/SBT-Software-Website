@@ -1,7 +1,7 @@
 import { build } from "esbuild";
 
 await build({
-  entryPoints: ["migrate", "leads-export", "leads-retry", "leads-cleanup"].map(
+  entryPoints: ["migrate", "leads-export", "leads-retry", "leads-cleanup", "admin-user"].map(
     (name) => `scripts/${name}.ts`,
   ),
   outdir: "dist/scripts",
