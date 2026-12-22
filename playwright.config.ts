@@ -32,7 +32,7 @@ const mailServer = {
 const databaseServer = {
   command: "tsx scripts/local-database.ts",
   port: databasePort,
-  reuseExistingServer: true,
+  reuseExistingServer: false,
   env: { LOCAL_DB_PORT: String(databasePort), LOCAL_DB_DIR: ".data/e2e" },
 };
 
